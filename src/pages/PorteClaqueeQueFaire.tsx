@@ -1,3 +1,4 @@
+import { CLOSED_DOOR_ANSWER } from "@/config/tarifs";
 import { Link } from "react-router-dom";
 import SeoHead from "@/components/SeoHead";
 import JsonLd from "@/components/JsonLd";
@@ -22,7 +23,7 @@ const faqItems = [
   {
     question: "Combien coûte l'ouverture d'une porte claquée à Lille ?",
     answer:
-      "À partir de 89€ TTC en journée, déplacement inclus. La nuit, une majoration de 30% s'applique, et 50% le dimanche et les jours fériés. Le prix est annoncé au téléphone et confirmé par un devis avant l'intervention. Méfiez-vous des annonces « 19€ » : ce sont presque toujours des arnaques.",
+      CLOSED_DOOR_ANSWER,
   },
   {
     question: "Combien de temps faut-il pour ouvrir une porte claquée ?",
@@ -41,13 +42,13 @@ const PorteClaqueeQueFaire = () => {
     <>
       <SeoHead
         title="Porte claquée : que faire ? Guide Lille | ELM SÉCURITÉ"
-        description="Porte claquée, clés à l'intérieur ? Les bons réflexes, les erreurs à éviter et le prix d'une ouverture à Lille (dès 89€) ☎ 06 21 66 08 67"
+        description="Porte claquée, clés à l'intérieur ? Les bons réflexes, les erreurs à éviter et le prix d'une ouverture à Lille ☎ 06 21 66 08 67"
         canonical="https://serrurier-urgence-lille.fr/porte-claquee-que-faire"
       />
       <JsonLd pageName="Porte claquée : que faire" pageUrl="/porte-claquee-que-faire" />
       <ServiceSchema
         serviceName="Ouverture de porte claquée à Lille"
-        description="Ouverture de porte claquée sans casse à Lille en 20-30 min, dès 89€. Méthode non destructive privilégiée."
+        description="Ouverture de porte claquée sans casse à Lille en 20-30 min. Méthode non destructive privilégiée."
         serviceType="Ouverture de porte"
         priceRange="€€"
       />
@@ -94,7 +95,7 @@ const PorteClaqueeQueFaire = () => {
                 <p className="text-sm text-muted-foreground">
                   Vous avez simplement tiré la porte derrière vous. Seul le <strong>pêne demi-tour (loquet)</strong> est
                   engagé, sans tour de clé. Ouverture <strong>sans casse</strong> dans la grande majorité des cas,
-                  en quelques minutes. C'est le cas le plus fréquent et le moins cher (dès 89€).
+                  en quelques minutes. C'est le cas le plus fréquent et le moins cher.
                 </p>
               </div>
               <div className="bg-card border rounded-lg p-6 shadow-card">
@@ -103,7 +104,7 @@ const PorteClaqueeQueFaire = () => {
                 <p className="text-sm text-muted-foreground">
                   Le <strong>pêne dormant</strong> est verrouillé (un ou plusieurs tours de clé). L'ouverture est plus
                   technique, surtout sur une serrure multipoints ou de sécurité. Le tarif est légèrement supérieur
-                  (dès 139€). Découvrez nos méthodes sur la page <Link to="/ouverture-porte" className="text-primary font-semibold hover:underline">ouverture de porte</Link>.
+                  (voir les forfaits pour une porte verrouillée). Découvrez nos méthodes sur la page <Link to="/ouverture-porte" className="text-primary font-semibold hover:underline">ouverture de porte</Link>.
                 </p>
               </div>
             </div>
@@ -119,7 +120,7 @@ const PorteClaqueeQueFaire = () => {
                 {[
                   ["Respirez et vérifiez les autres accès", "Une fenêtre entrouverte, une porte de service, un balcon accessible en toute sécurité ? Ne prenez jamais de risque (pas d'escalade)."],
                   ["Demandez au gardien ou à un proche", "Gardien d'immeuble, propriétaire, voisin possédant un double : c'est la solution la plus rapide et gratuite."],
-                  ["Ne forcez pas la serrure", "Forcer, crocheter avec un objet ou « bricoler » le barillet aggrave le blocage et transforme une ouverture à 89€ en remplacement à plusieurs centaines d'euros."],
+                  ["Ne forcez pas la serrure", "Forcer, crocheter avec un objet ou « bricoler » le barillet aggrave le blocage et transforme une ouverture simple en remplacement à plusieurs centaines d'euros."],
                   ["Appelez un serrurier qui annonce son prix", `Un professionnel qui ouvre sans casse. Au ${PHONE_DISPLAY}, le tarif vous est communiqué avant le déplacement.`],
                 ].map((s, i) => (
                   <li key={s[0]} className="flex gap-4 bg-background border rounded-lg p-5 shadow-card">
@@ -171,8 +172,7 @@ const PorteClaqueeQueFaire = () => {
               <Euro className="h-10 w-10 text-primary mx-auto mb-3" aria-hidden="true" />
               <h2 className="text-3xl font-bold mb-3">Combien coûte l'ouverture d'une porte claquée ?</h2>
               <p className="text-muted-foreground mb-6">
-                À Lille, comptez <strong>dès 89€ en journée</strong> (déplacement inclus), avec majoration de 30% la nuit
-                et 50% le dimanche et jours fériés. Le prix exact est confirmé par devis avant intervention.
+                {CLOSED_DOOR_ANSWER}
                 Consultez la <Link to="/tarifs" className="text-primary font-semibold hover:underline">grille tarifaire</Link> ou,
                 pour une urgence nocturne, la page <Link to="/serrurier-dimanche-nuit-lille" className="text-primary font-semibold hover:underline">serrurier nuit & dimanche</Link>.
               </p>

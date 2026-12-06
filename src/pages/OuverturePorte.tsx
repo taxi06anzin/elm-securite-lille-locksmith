@@ -1,3 +1,4 @@
+import { OPENING_RATES, formatOpeningRate, CLOSED_DOOR_ANSWER } from "@/config/tarifs";
 import FAQ from "@/components/FAQ";
 import Reviews from "@/components/Reviews";
 import SeoHead from "@/components/SeoHead";
@@ -56,7 +57,7 @@ const OuverturePorte = () => {
       <JsonLd pageName="Ouverture de porte" pageUrl="/ouverture-porte" />
       <ServiceSchema 
         serviceName="Ouverture de porte à Lille"
-        description="Service d'ouverture de porte 24h/24 à Lille et métropole lilloise. Intervention rapide en 20-30 min, ouverture sans casse si possible. Tarif dès 89€ TTC."
+        description="Service d'ouverture de porte 24h/24 à Lille et métropole lilloise. Intervention rapide en 20-30 min, ouverture sans casse si possible. Forfaits TTC pour Lille, selon le type de porte et l’horaire."
         serviceType="Locksmith"
         priceRange="€€"
         areaServed={["Lille", "Roubaix", "Tourcoing", "Villeneuve-d'Ascq", "Marcq-en-Barœul", "Lomme", "La Madeleine", "Lambersart"]}
@@ -184,9 +185,9 @@ const OuverturePorte = () => {
               <div className="grid md:grid-cols-2 gap-6 mb-8">
                 <div className="bg-card border-2 border-primary rounded-lg p-6 text-center">
                   <h3 className="font-bold text-xl mb-4">Ouverture simple</h3>
-                  <div className="text-4xl font-bold text-primary mb-4">À partir de 89€</div>
+                  <div className="text-4xl font-bold text-primary mb-4">{formatOpeningRate(OPENING_RATES.closed, "day")} TTC</div>
                   <p className="text-muted-foreground text-sm">
-                    Porte claquée, ouverture fine sans dégât, horaires normaux
+                    Porte simple claquée, non verrouillée à Lille, en horaire de jour
                   </p>
                 </div>
 
@@ -194,7 +195,7 @@ const OuverturePorte = () => {
                   <h3 className="font-bold text-xl mb-4">Ouverture complexe</h3>
                   <div className="text-4xl font-bold text-primary mb-4">Sur devis</div>
                   <p className="text-muted-foreground text-sm">
-                    Serrure haute sécurité, multi-points, ou nécessitant des outils spécifiques
+                    Pour une porte verrouillée, blindée ou Fichet, <a href="/tarifs/" className="underline">consultez les forfaits de Lille</a>.
                   </p>
                 </div>
               </div>
@@ -211,7 +212,7 @@ const OuverturePorte = () => {
           <FAQ items={[
             {
               question: "Combien coûte une ouverture de porte à Lille ?",
-              answer: "Le tarif pour une ouverture de porte à Lille commence à partir de 89€ TTC pour une porte claquée en horaires normaux. Ce prix inclut le déplacement, le diagnostic et l'ouverture sans casse si possible. Pour les interventions de nuit, week-end ou serrures haute sécurité, un devis personnalisé est établi gratuitement sur place avant intervention."
+              answer: CLOSED_DOOR_ANSWER
             },
             {
               question: "Combien de temps pour ouvrir une porte à Lille ?",

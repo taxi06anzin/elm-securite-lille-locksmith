@@ -1,3 +1,4 @@
+import { OPENING_RATES, formatOpeningRate } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import OptimizedImage from "@/components/OptimizedImage";
 import TrustBadges from "@/components/TrustBadges";
@@ -144,7 +145,7 @@ const Index = () => {
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
-                  Ouverture porte claquée dès 89&nbsp;€
+                  Porte claquée à Lille : {formatOpeningRate(OPENING_RATES.closed, "day")} TTC de jour
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
@@ -352,10 +353,10 @@ const Index = () => {
 
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-card border rounded-lg p-6 text-center shadow-card">
-                  <div className="text-4xl font-bold text-primary mb-2">À partir de 89€</div>
+                  <div className="text-4xl font-bold text-primary mb-2">{formatOpeningRate(OPENING_RATES.closed, "day")} TTC</div>
                   <h3 className="font-bold mb-2">Ouverture de porte</h3>
                   <p className="text-sm text-muted-foreground">
-                    Porte claquée, intervention sans casse si possible
+                    Porte simple claquée à Lille, tarif de jour
                   </p>
                 </div>
 
@@ -363,7 +364,7 @@ const Index = () => {
                   <div className="inline-block bg-accent text-accent-foreground text-xs font-bold px-3 py-1 rounded-full mb-2">
                     POPULAIRE
                   </div>
-                  <div className="text-4xl font-bold text-primary mb-2">À partir de 149€</div>
+                  <div className="text-4xl font-bold text-primary mb-2">Sur devis</div>
                   <h3 className="font-bold mb-2">Changement serrure</h3>
                   <p className="text-sm text-muted-foreground">
                     Pose d'une serrure neuve, garantie incluse
@@ -380,8 +381,8 @@ const Index = () => {
               </div>
 
               <p className="text-center mt-8 text-sm text-muted-foreground">
-                Tarifs TTC • Frais de déplacement inclus à Lille et MEL • 
-                Devis détaillé gratuit avant toute intervention
+                Forfait ouverture à Lille : déplacement et main-d’œuvre inclus, hors pièces. 
+                <a className="font-semibold underline" href="/tarifs/">Voir les tarifs par horaire</a>.
               </p>
             </div>
           </div>

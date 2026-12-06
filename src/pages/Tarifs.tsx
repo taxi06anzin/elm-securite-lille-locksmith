@@ -1,3 +1,4 @@
+import { OPENING_RATE_ROWS, formatOpeningRate, DAY_HOURS, AFTER_HOURS, LILLE_INCLUSIONS, OUTSIDE_LILLE, CLOSED_DOOR_ANSWER } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
@@ -5,60 +6,12 @@ import FAQ from "@/components/FAQ";
 import { CallButton } from "@/components/ui/button-variants";
 import { Euro, Clock, Shield, CheckCircle } from "lucide-react";
 
-const prestationsFrequentes = [
-  { prestation: "Ouverture porte claquée", jour: "89 €", nuit: "129 €" },
-  { prestation: "Ouverture porte simple fermée", jour: "109 €", nuit: "149 €" },
-  { prestation: "Ouverture porte blindée", jour: "150 €", nuit: "190 €" },
-  { prestation: "Ouverture porte Fichet", jour: "220 €", nuit: "260 €" },
-  { prestation: "Changement cylindre standard", jour: "100–150 €", nuit: "+30 %" },
-  { prestation: "Changement cylindre renforcé", jour: "150–220 €", nuit: "+30 %" },
-  { prestation: "Changement cylindre haute sécu", jour: "220–350 €", nuit: "+30 %" },
-  { prestation: "Réparation serrure", jour: "100–150 €", nuit: "+30 %" },
-  { prestation: "Mise en sécurité après effraction", jour: "Sur devis", nuit: "Sur devis" },
-  { prestation: "Devis / Diagnostic", jour: "Gratuit", nuit: "Gratuit" }
-];
-
-const grilleBase = [
-  { element: "Main d'œuvre (horaire)", tarif: "60 €/h" },
-  { element: "Déplacement Lille", tarif: "30 €" },
-  { element: "Déplacement hors Lille", tarif: "40 €" },
-  { element: "Majoration nuit (20h–8h)", tarif: "+30 %" },
-  { element: "Majoration dimanche/fériés", tarif: "+50 %" }
-];
-
 const faqTarifs = [
-  {
-    question: "Quel est le prix d'un serrurier à Lille ?",
-    answer: "Le tarif d'un serrurier à Lille dépend de la prestation. Comptez dès 89€ pour une ouverture de porte claquée et à partir de 149€ pour le changement d'un cylindre. Le déplacement sur Lille est inclus dans le forfait annoncé avant l'intervention. Un devis gratuit vous est toujours remis : vous connaissez le prix exact avant tout accord."
-  },
-  {
-    question: "Quel est le tarif d'un serrurier la nuit ?",
-    answer: "La nuit, entre 20h et 8h, une majoration de 30% s'applique sur nos tarifs de jour. Par exemple, une ouverture de porte claquée démarre à 119€ au lieu de 89€. Cette majoration encadrée vous est toujours communiquée au téléphone et confirmée par devis avant l'intervention : aucune surprise sur la facture."
-  },
-  {
-    question: "Quel est le tarif le dimanche et les jours fériés ?",
-    answer: "Le dimanche, ainsi que les jours fériés, une majoration de 50% s'applique sur la grille de jour. Cette surcharge correspond aux conditions d'intervention en horaires exceptionnels. Comme pour la nuit, le tarif exact vous est annoncé avant tout déplacement et figure noir sur blanc sur le devis gratuit que nous vous remettons."
-  },
-  {
-    question: "Le déplacement est-il inclus dans le prix ?",
-    answer: "Oui, le déplacement est intégré au forfait que nous vous annonçons avant l'intervention. Le montant communiqué au téléphone est celui qui apparaît sur la facture : nous ne facturons aucun frais caché ni supplément de dernière minute. Vous savez exactement combien vous allez payer avant que le serrurier ne commence son travail."
-  },
-  {
-    question: "Les frais de serrurier sont-ils remboursés par l'assurance ?",
-    answer: "Oui, dans la plupart des cas, notamment après une effraction ou un sinistre couvert par votre contrat habitation. Nous remettons systématiquement une facture détaillée et conforme aux exigences des assureurs. ELM Sécurité est d'ailleurs un serrurier agréé assurance à Lille : voir notre page dédiée pour préparer votre déclaration de sinistre."
-  },
-  {
-    question: "Comment éviter les arnaques de serrurier à Lille ?",
-    answer: "Méfiez-vous des annonces affichant des ouvertures à 19€ : ce sont des appâts qui débouchent sur des factures gonflées. Exigez toujours un tarif annoncé avant l'intervention et un devis écrit. Vérifiez le numéro SIRET et l'agrément Fichet de l'entreprise. Chez ELM Sécurité, le prix est ferme, communiqué à l'avance et sans acompte."
-  },
-  {
-    question: "Demandez-vous un acompte avant l'intervention ?",
-    answer: "Non, nous ne demandons jamais d'acompte avant de nous déplacer ou d'intervenir. Le paiement s'effectue uniquement après la réalisation des travaux et la validation du devis. Vous réglez en espèces, par chèque ou par carte bancaire, en toute sérénité, une fois la prestation terminée à votre satisfaction."
-  },
-  {
-    question: "Quel est le prix d'une porte blindée Fichet ?",
-    answer: "Le prix d'une porte blindée Fichet s'établit sur devis selon le modèle, le niveau de certification A2P et la pose. Comptez à partir d'environ 2680€ pose comprise pour un bloc-porte blindé certifié. Chaque projet fait l'objet d'une étude personnalisée gratuite : voir notre page /porte-blindee pour découvrir les gammes et obtenir un chiffrage précis."
-  }
+  { question: "Quel est le prix d’une ouverture de porte claquée à Lille ?", answer: CLOSED_DOOR_ANSWER },
+  { question: "Quels horaires s’appliquent aux forfaits ?", answer: `Jour : ${DAY_HOURS}. Nuit et jours spéciaux : ${AFTER_HOURS}. Le tarif de cette seconde colonne ne se cumule pas avec un autre supplément horaire.` },
+  { question: "Le déplacement est-il inclus ?", answer: `${LILLE_INCLUSIONS} ${OUTSIDE_LILLE}` },
+  { question: "Combien coûte un remplacement de serrure ou de cylindre ?", answer: "Le prix est sur devis : il dépend du modèle, des pièces et des travaux à réaliser. Aucun remplacement n’est réalisé sans votre accord." },
+  { question: "L’assurance rembourse-t-elle le serrurier ?", answer: "Cela dépend de votre contrat. Si possible, contactez votre assistance avant de faire intervenir un serrurier. Une facture détaillée vous sera remise." },
 ];
 
 const Tarifs = () => {
@@ -77,7 +30,7 @@ const Tarifs = () => {
         <title>Tarifs Serrurier Lille - Prix Transparents | ELM SÉCURITÉ</title>
         <meta 
           name="description" 
-          content="Tarifs serrurier Lille : ouverture porte dès 89€, changement serrure dès 100€. Grille complète TTC, devis gratuit. Appelez le 06 21 66 08 67" 
+          content={CLOSED_DOOR_ANSWER} 
         />
         <link rel="canonical" href="https://serrurier-urgence-lille.fr/tarifs/" />
       </Helmet>
@@ -92,8 +45,7 @@ const Tarifs = () => {
                 Tarifs serrurier Lille – Prix annoncés avant intervention
               </h1>
               <p className="text-xl mb-8 opacity-90">
-                Grille tarifaire indicative. Forfait journée, nuit, dimanche et jours fériés. 
-                Surcoûts encadrés. Aucun ajout non annoncé.
+                Forfaits TTC pour l’ouverture de porte à Lille. Deux créneaux, pas de cumul de majorations.
               </p>
               <CallButton size="lg" />
             </div>
@@ -129,37 +81,35 @@ const Tarifs = () => {
                 </div>
                 <h3 className="font-bold text-lg mb-2">Déplacement inclus</h3>
                 <p className="text-sm text-muted-foreground">
-                  Gratuit à Lille et dans toute la MEL
+                  Inclus dans les forfaits affichés pour Lille
                 </p>
               </div>
             </div>
 
             <div className="max-w-5xl mx-auto">
               <p className="text-muted-foreground mb-8 text-center max-w-2xl mx-auto">
-                Tous nos tarifs sont communiqués avant intervention sous forme de devis écrit et signé. Pas de frais cachés, pas de mauvaise surprise. En cas de sinistre, faites appel à un{" "}
-                <a href="/serrurier-agree-assurance-lille" className="text-primary font-semibold hover:underline">serrurier agréé assurance</a>{" "}
-                pour faciliter votre remboursement.
+                {LILLE_INCLUSIONS} Le prix total est confirmé dans un devis écrit avant toute intervention.
               </p>
 
               <h2 className="text-3xl font-bold mb-4 text-center">
-                Prestations fréquentes (TTC)
+                Forfaits ouverture de porte à Lille (TTC)
               </h2>
               <div className="bg-card border rounded-lg shadow-card overflow-hidden mb-10">
                 <div className="overflow-x-auto">
-                  <table className="w-full">
+                  <table className="w-full text-sm sm:text-base">
                     <thead className="bg-primary text-primary-foreground">
                       <tr>
-                        <th className="px-6 py-4 text-left font-bold">Prestation</th>
-                        <th className="px-6 py-4 text-left font-bold">Jour (8h–20h)</th>
-                        <th className="px-6 py-4 text-left font-bold">Nuit / Week-end</th>
+                        <th className="px-2.5 py-3 sm:px-6 sm:py-4 text-left font-bold">Prestation</th>
+                        <th className="px-2.5 py-3 sm:px-6 sm:py-4 text-left font-bold">Jour</th>
+                        <th className="px-2.5 py-3 sm:px-6 sm:py-4 text-left font-bold">Nuit, dim. et fériés</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {prestationsFrequentes.map((row, index) => (
+                      {OPENING_RATE_ROWS.map((row, index) => (
                         <tr key={index} className={index % 2 === 0 ? "bg-muted/50" : ""}>
-                          <td className="px-6 py-4 font-medium">{row.prestation}</td>
-                          <td className="px-6 py-4 text-primary font-bold">{row.jour}</td>
-                          <td className="px-6 py-4 text-primary font-bold">{row.nuit}</td>
+                          <td className="px-2.5 py-3 sm:px-6 sm:py-4 font-medium">{row.label}</td>
+                          <td className="px-2.5 py-3 sm:px-6 sm:py-4 text-primary font-bold">{formatOpeningRate(row, "day")}</td>
+                          <td className="px-2.5 py-3 sm:px-6 sm:py-4 text-primary font-bold">{formatOpeningRate(row, "afterHours")}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -167,43 +117,11 @@ const Tarifs = () => {
                 </div>
               </div>
 
-              <h2 className="text-3xl font-bold mb-4 text-center">
-                Grille tarifaire de base
-              </h2>
-              <div className="bg-card border rounded-lg shadow-card overflow-hidden mb-10">
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead className="bg-primary text-primary-foreground">
-                      <tr>
-                        <th className="px-6 py-4 text-left font-bold">Élément</th>
-                        <th className="px-6 py-4 text-left font-bold">Tarif</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {grilleBase.map((row, index) => (
-                        <tr key={index} className={index % 2 === 0 ? "bg-muted/50" : ""}>
-                          <td className="px-6 py-4 font-medium">{row.element}</td>
-                          <td className="px-6 py-4 text-primary font-bold">{row.tarif}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="mt-8 bg-accent/10 border-l-4 border-accent p-6 rounded-lg">
-                <h3 className="font-bold text-lg mb-2 flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-accent" />
-                  Tarifs variables selon urgence
-                </h3>
-                <p className="text-muted-foreground mb-2">
-                  Nos tarifs peuvent varier selon le moment de l'intervention :
-                </p>
-                <ul className="space-y-1 text-sm text-muted-foreground ml-4">
-                  <li>• <strong>Horaires normaux</strong> (lundi-vendredi 8h-19h) : tarifs standards</li>
-                  <li>• <strong>Nuit, week-end, jours fériés</strong> : majoration 30% ou 50% selon le cas (voir nos <a href="/serrurier-dimanche-nuit-lille" className="text-primary font-semibold hover:underline">tarifs nuit et dimanche</a>)</li>
-                  <li>• <strong>Intervention complexe</strong> : devis personnalisé gratuit</li>
-                </ul>
+              <div className="space-y-3 rounded-lg bg-muted p-5 text-sm" aria-label="Conditions des forfaits">
+                <p><strong>Jour :</strong> {DAY_HOURS}.</p>
+                <p><strong>Nuit, dimanche et jours fériés :</strong> {AFTER_HOURS}. Pas de cumul.</p>
+                <p>{OUTSIDE_LILLE}</p>
+                <p><strong>Sur devis :</strong> changement de cylindre ou de serrure, réparation, sécurisation et installation d’une porte blindée. Les éventuelles pièces figurent au devis.</p>
               </div>
             </div>
           </section>

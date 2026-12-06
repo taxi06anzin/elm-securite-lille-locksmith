@@ -33,7 +33,7 @@ const SerrurierRonchin = () => {
     },
     {
       question: "Quel est le prix d'une ouverture de porte à Ronchin ?",
-      answer: "L'ouverture de porte à Ronchin démarre à 89€ en journée, déplacement et diagnostic compris, avec une ouverture sans casse chaque fois que c'est possible. Le tarif vous est annoncé avant l'intervention et un devis gratuit vous est remis, que vous habitiez un pavillon du Vieux Ronchin ou un appartement en collectif près de la Marlière.",
+      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Le tarif vous est annoncé avant l'intervention et un devis gratuit vous est remis, que vous habitiez un pavillon du Vieux Ronchin ou un appartement en collectif près de la Marlière.",
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Ronchin ?",
@@ -72,7 +72,7 @@ const SerrurierRonchin = () => {
               <div className="inline-flex items-center gap-3 bg-background/15 border border-background/25 rounded-lg px-5 py-3 mb-8 backdrop-blur-sm">
                 <Clock className="h-5 w-5 flex-shrink-0" />
                 <span className="font-semibold">
-                  Ouverture de porte dès 89€ · intervention en 20-30 min à Ronchin
+                  Devis avant intervention · intervention en 20-30 min à Ronchin
                 </span>
               </div>
               <CallButton size="lg" />

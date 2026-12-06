@@ -1,3 +1,4 @@
+import { OPENING_RATES, formatOpeningRate, DAY_HOURS, AFTER_HOURS } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import OptimizedImage from "@/components/OptimizedImage";
 import TrustBadges from "@/components/TrustBadges";
@@ -33,7 +34,7 @@ const DepannageSerrurerie = () => {
       <JsonLd />
       <ServiceSchema 
         serviceName="Serrurier d'urgence à Lille"
-        description="Serrurier urgence 24h/24 et 7j/7 à Lille. Intervention rapide en 20-30 min pour porte claquée, clé perdue, serrure bloquée, effraction. Tarif dès 89€."
+        description="Serrurier urgence 24h/24 et 7j/7 à Lille. Intervention rapide en 20-30 min pour porte claquée, clé perdue, serrure bloquée, effraction. Forfaits ouverture de porte selon l’horaire à Lille."
         serviceType="Emergency Locksmith"
         priceRange="€€"
         areaServed={["Lille", "Roubaix", "Tourcoing", "Villeneuve-d'Ascq", "Marcq-en-Barœul", "Lomme", "La Madeleine", "Lambersart", "Hellemmes", "Mons-en-Barœul"]}
@@ -187,9 +188,9 @@ const DepannageSerrurerie = () => {
                 <div className="bg-card border-2 border-primary rounded-lg p-6">
                   <h3 className="font-bold text-xl mb-4">Horaires normaux</h3>
                   <p className="text-muted-foreground text-sm mb-4">
-                    Du lundi au vendredi, 8h-19h
+                    {DAY_HOURS}
                   </p>
-                  <div className="text-3xl font-bold text-primary mb-2">À partir de 89€</div>
+                  <div className="text-3xl font-bold text-primary mb-2">{formatOpeningRate(OPENING_RATES.closed, "day")} TTC</div>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
                       <span className="text-primary font-bold">✓</span>
@@ -197,7 +198,7 @@ const DepannageSerrurerie = () => {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-primary font-bold">✓</span>
-                      <span>Ouverture de porte standard</span>
+                      <span>Ouverture de porte simple claquée</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-primary font-bold">✓</span>
@@ -210,11 +211,11 @@ const DepannageSerrurerie = () => {
                   <div className="inline-block bg-accent text-accent-foreground text-xs font-bold px-3 py-1 rounded-full mb-2">
                     URGENCE 24/7
                   </div>
-                  <h3 className="font-bold text-xl mb-4">Nuit, week-end, jours fériés</h3>
+                  <h3 className="font-bold text-xl mb-4">Nuit, dimanche et jours fériés</h3>
                   <p className="text-muted-foreground text-sm mb-4">
-                    En dehors des horaires normaux
+                    {AFTER_HOURS}
                   </p>
-                  <div className="text-3xl font-bold text-accent mb-2">À partir de 129€</div>
+                  <div className="text-3xl font-bold text-accent mb-2">{formatOpeningRate(OPENING_RATES.closed, "afterHours")} TTC</div>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
                       <span className="text-accent font-bold">✓</span>
@@ -233,7 +234,7 @@ const DepannageSerrurerie = () => {
               </div>
 
               <p className="text-center mt-8 text-sm text-muted-foreground">
-                Tarifs TTC • Prix fixes sans surprise • Paiement après intervention
+                Exemple : porte simple claquée à Lille. <a href="/tarifs/" className="font-semibold underline">Voir tous les forfaits TTC</a>.
               </p>
             </div>
           </section>

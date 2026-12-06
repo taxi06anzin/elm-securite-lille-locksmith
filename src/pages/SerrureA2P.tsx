@@ -29,7 +29,7 @@ const faqItems = [
   {
     question: "Combien coûte une serrure 3 points à Lille ?",
     answer:
-      "Le prix d'une serrure 3 points certifiée A2P à Lille démarre à 180€ pose comprise pour une A2P★, environ 230€ pour une A2P★★ et 280€ pour une A2P★★★, à titre indicatif. Le montant final dépend de la marque, du nombre de points de verrouillage (3 ou 5) et de l'état de votre porte. Un devis gratuit et précis vous est remis avant toute intervention.",
+      "La fourniture et la pose d’une serrure A2P sont chiffrées sur devis, selon le modèle, la certification et la porte à équiper.",
   },
   {
     question: "Faut-il une porte blindée pour poser une serrure A2P ?",
@@ -86,7 +86,7 @@ const SerrureA2P = () => {
               </div>
               <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm">
                 <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Certifié A2P / CNPP</li>
-                <li className="flex items-center gap-2"><Euro className="h-4 w-4" aria-hidden="true" /> Dès 180€ posée</li>
+                <li className="flex items-center gap-2"><Euro className="h-4 w-4" aria-hidden="true" /> Fourniture et pose sur devis</li>
                 <li className="flex items-center gap-2"><Award className="h-4 w-4" aria-hidden="true" /> Agréé assurances</li>
               </ul>
             </div>
@@ -132,9 +132,9 @@ const SerrureA2P = () => {
                 </thead>
                 <tbody>
                   {[
-                    ["A2P★ (BP1)", "5 minutes minimum", "dès 180€"],
-                    ["A2P★★ (BP2)", "10 minutes minimum", "dès 230€"],
-                    ["A2P★★★ (BP3)", "15 minutes minimum", "dès 280€"],
+                    ["A2P★ (BP1)", "5 minutes minimum", "Sur devis"],
+                    ["A2P★★ (BP2)", "10 minutes minimum", "Sur devis"],
+                    ["A2P★★★ (BP3)", "15 minutes minimum", "Sur devis"],
                   ].map((r) => (
                     <tr key={r[0]} className="border-t">
                       <td className="p-3 font-medium">{r[0]}</td>

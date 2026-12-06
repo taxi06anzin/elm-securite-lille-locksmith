@@ -21,7 +21,7 @@ const SerrurierMons = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Mons-en-Barœul ?",
-      answer: "L'ouverture de porte à Mons-en-Barœul commence à 89€ en journée, déplacement et diagnostic compris. Que ce soit pour un appartement d'une résidence rénovée du Nouveau Mons ou une maison du Vieux Mons, le tarif est annoncé clairement avant d'intervenir.",
+      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Que ce soit pour un appartement d'une résidence rénovée du Nouveau Mons ou une maison du Vieux Mons, le tarif est annoncé clairement avant d'intervenir.",
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Mons-en-Barœul ?",
@@ -72,7 +72,7 @@ const SerrurierMons = () => {
               </p>
               <div className="inline-flex items-center gap-2 bg-background/15 border border-secondary-foreground/20 rounded-lg px-4 py-2 mb-8">
                 <Clock className="h-5 w-5" />
-                <span className="font-semibold">Ouverture de porte dès 89€ · intervention en 20-30 min à Mons-en-Barœul</span>
+                <span className="font-semibold">Devis avant intervention · intervention en 20-30 min à Mons-en-Barœul</span>
               </div>
               <CallButton size="lg" />
             </div>

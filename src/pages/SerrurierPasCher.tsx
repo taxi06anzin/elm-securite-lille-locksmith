@@ -1,3 +1,4 @@
+import { CLOSED_DOOR_SHORT } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import ContactForm from "@/components/ContactForm";
@@ -160,7 +161,7 @@ const SerrurierPasCher = () => {
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-card border rounded-lg p-6 text-center">
                   <ShieldCheck className="h-8 w-8 text-primary mx-auto mb-3" aria-hidden="true" />
-                  <h3 className="font-bold mb-2">Ouverture sans casse dès 89€</h3>
+                  <h3 className="font-bold mb-2">Ouverture de porte claquée à Lille</h3>
                   <p className="text-sm text-muted-foreground">
                     On privilégie la méthode non destructive : pas de perçage inutile,
                     donc pas de serrure à remplacer.
@@ -186,8 +187,7 @@ const SerrurierPasCher = () => {
 
               <div className="mt-8 bg-muted rounded-lg p-6 text-center">
                 <p className="text-muted-foreground mb-4">
-                  Quelques tarifs repères en journée : <strong>ouverture porte claquée dès 89€</strong>,
-                  <strong> changement de cylindre dès 90€</strong>, déplacement Lille/MEL inclus.
+                  Pour une porte simple claquée à Lille : <strong>{CLOSED_DOOR_SHORT}</strong>, déplacement et main-d’œuvre inclus, hors pièces. Le changement de cylindre est sur devis.
                   Le détail jour/nuit complet figure sur notre grille.
                 </p>
                 <Link

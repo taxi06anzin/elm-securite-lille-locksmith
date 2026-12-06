@@ -120,10 +120,10 @@ const FichetLille = () => {
                   <Euro className="h-8 w-8 text-primary" aria-hidden="true" />
                 </div>
                 <p className="text-2xl font-bold mb-2">
-                  À partir de <span className="text-primary">2 680 €</span> — pose comprise
+                  Fourniture et pose sur devis
                 </p>
                 <p className="text-muted-foreground mb-6">
-                  Devis personnalisé gratuit. Tarif indicatif pour une{" "}
+                  Devis personnalisé gratuit. Demandez un chiffrage pour une{" "}
                   <a href="/porte-blindee" className="text-primary font-semibold hover:underline">
                     porte blindée
                   </a>{" "}

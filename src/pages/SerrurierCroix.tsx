@@ -21,7 +21,7 @@ const SerrurierCroix = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Croix ?",
-      answer: "L'ouverture de porte à Croix démarre à 89€ en journée, déplacement et diagnostic compris. Sur les belles demeures bourgeoises proches du parc Barbieux comme sur les résidences rénovées de Croix-Centre, le tarif est annoncé avant toute intervention, sans surprise.",
+      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur les belles demeures bourgeoises proches du parc Barbieux comme sur les résidences rénovées de Croix-Centre, le tarif est annoncé avant toute intervention, sans surprise.",
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Croix ?",
@@ -70,7 +70,7 @@ const SerrurierCroix = () => {
               </p>
               <div className="inline-flex items-center gap-2 bg-background/15 border border-secondary-foreground/20 rounded-lg px-4 py-2 mb-8">
                 <Clock className="h-5 w-5" />
-                <span className="font-semibold">Ouverture de porte dès 89€ · intervention en 20-30 min à Croix</span>
+                <span className="font-semibold">Devis avant intervention · intervention en 20-30 min à Croix</span>
               </div>
               <CallButton size="lg" />
             </div>

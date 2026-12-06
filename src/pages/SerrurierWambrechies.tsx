@@ -32,7 +32,7 @@ const SerrurierWambrechies = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Wambrechies ?",
-      answer: "À Wambrechies, l'ouverture de porte débute à 89€ en journée, déplacement et diagnostic inclus. Sur les maisons de caractère du centre ancien, nous privilégions toujours l'ouverture fine sans dégât. Le prix est fixé avant l'intervention avec un devis gratuit, sans surprise une fois sur place.",
+      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur les maisons de caractère du centre ancien, nous privilégions toujours l'ouverture fine sans dégât. Le prix est fixé avant l'intervention avec un devis gratuit, sans surprise une fois sur place.",
     },
     {
       question: "Êtes-vous disponibles la nuit et le week-end à Wambrechies ?",
@@ -71,7 +71,7 @@ const SerrurierWambrechies = () => {
               <div className="inline-flex items-center gap-3 bg-background/15 border border-background/25 rounded-lg px-5 py-3 mb-8 backdrop-blur-sm">
                 <Clock className="h-5 w-5 flex-shrink-0" />
                 <span className="font-semibold">
-                  Ouverture de porte dès 89€ · intervention en 20-30 min à Wambrechies
+                  Devis avant intervention · intervention en 20-30 min à Wambrechies
                 </span>
               </div>
               <CallButton size="lg" />

@@ -1,3 +1,4 @@
+import { OPENING_RATES, formatOpeningRate, CLOSED_DOOR_ANSWER, DAY_HOURS, AFTER_HOURS } from "@/config/tarifs";
 import { Link } from "react-router-dom";
 import SeoHead from "@/components/SeoHead";
 import JsonLd from "@/components/JsonLd";
@@ -19,7 +20,7 @@ const faqItems = [
   {
     question: "Quel est le tarif d'un serrurier la nuit ou le dimanche ?",
     answer:
-      "Une ouverture de porte claquée démarre à 89€ en journée. La nuit (20h-8h), une majoration de 30% s'applique ; le dimanche et les jours fériés, la majoration est de 50%. Le prix exact est annoncé au téléphone et confirmé par un devis avant toute intervention : aucune surprise.",
+      CLOSED_DOOR_ANSWER,
   },
   {
     question: "Faut-il payer un supplément pour le déplacement de nuit ?",
@@ -86,7 +87,7 @@ const SerrurierDimancheNuit = () => {
               </div>
               <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm">
                 <li className="flex items-center gap-2"><Clock className="h-4 w-4" aria-hidden="true" /> Garde 24h/24</li>
-                <li className="flex items-center gap-2"><Euro className="h-4 w-4" aria-hidden="true" /> Dès 89€ (jour)</li>
+                <li className="flex items-center gap-2"><Euro className="h-4 w-4" aria-hidden="true" /> {formatOpeningRate(OPENING_RATES.closed, "afterHours")} TTC (porte claquée, nuit)</li>
                 <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Agréé assurances</li>
               </ul>
             </div>
@@ -105,7 +106,7 @@ const SerrurierDimancheNuit = () => {
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {[
-                { icon: Moon, title: "La nuit (20h-8h)", text: "Porte claquée en rentrant, clé restée à l'intérieur, serrure forcée : intervention nocturne sans casse dès que possible." },
+                { icon: Moon, title: "La nuit (20 h à 8 h)", text: "Porte claquée en rentrant, clé restée à l'intérieur, serrure forcée : intervention nocturne sans casse dès que possible." },
                 { icon: Calendar, title: "Le dimanche", text: "Aucune attente jusqu'au lundi : un serrurier se déplace le dimanche dans toute la métropole lilloise." },
                 { icon: Calendar, title: "Jours fériés", text: "1er mai, 14 juillet, fêtes de fin d'année… nous restons joignables et disponibles 365 jours par an." },
               ].map((b) => (
@@ -126,40 +127,10 @@ const SerrurierDimancheNuit = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl font-bold mb-4">Tarifs serrurier nuit et dimanche à Lille</h2>
-              <p className="text-muted-foreground mb-6">
-                Nos prix sont transparents et annoncés <strong>avant</strong> l'intervention. La majoration appliquée
-                en horaires spéciaux est encadrée et toujours communiquée au téléphone.
-              </p>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm bg-background border rounded-lg overflow-hidden">
-                  <thead className="bg-primary text-primary-foreground">
-                    <tr>
-                      <th className="text-left p-3">Prestation</th>
-                      <th className="text-right p-3">Jour</th>
-                      <th className="text-right p-3">Nuit (+30%)</th>
-                      <th className="text-right p-3">Dimanche / férié (+50%)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      ["Ouverture porte claquée", "89€", "dès 119€", "dès 139€"],
-                      ["Ouverture porte verrouillée", "dès 139€", "dès 179€", "dès 199€"],
-                      ["Changement de cylindre", "dès 149€", "dès 190€", "dès 220€"],
-                    ].map((r) => (
-                      <tr key={r[0]} className="border-t">
-                        <td className="p-3 font-medium">{r[0]}</td>
-                        <td className="p-3 text-right">{r[1]}</td>
-                        <td className="p-3 text-right">{r[2]}</td>
-                        <td className="p-3 text-right">{r[3]}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-sm text-muted-foreground mt-4">
-                Déplacement inclus · Devis avant intervention · Facture conforme assurance.
-                Voir la <Link to="/tarifs" className="text-primary font-semibold hover:underline">grille tarifaire complète</Link>.
-              </p>
+              <p className="text-muted-foreground mb-6">{CLOSED_DOOR_ANSWER}</p>
+              <p className="mb-2"><strong>Jour :</strong> {DAY_HOURS}.</p>
+              <p className="mb-4"><strong>Nuit, dimanche et jours fériés :</strong> {AFTER_HOURS}. Pas de cumul.</p>
+              <Link to="/tarifs/" className="text-primary font-semibold underline">Voir tous les forfaits d’ouverture à Lille</Link>
             </div>
           </div>
         </section>
@@ -171,7 +142,7 @@ const SerrurierDimancheNuit = () => {
             <ol className="space-y-4">
               {[
                 ["Vous appelez", `Un appel au ${PHONE_DISPLAY}, de jour comme de nuit. Vous décrivez la situation (porte claquée, clé perdue, effraction).`],
-                ["On annonce le prix", "Le tarif est communiqué immédiatement, majoration nuit/dimanche comprise. Aucun engagement, aucun acompte."],
+                ["On annonce le prix", "Le tarif est communiqué immédiatement, le forfait applicable selon l’horaire. Aucun engagement, aucun acompte."],
                 ["On se déplace", "Le serrurier de garde le plus proche part aussitôt : 20-30 min en moyenne sur Lille-Centre."],
                 ["On ouvre sans casse", "Méthode non destructive privilégiée dans 95% des portes claquées. Paiement après intervention."],
               ].map((s, i) => (

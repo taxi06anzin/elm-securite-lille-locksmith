@@ -1,3 +1,4 @@
+import { OPENING_RATES, formatOpeningRate } from "@/config/tarifs";
 import { Link } from "react-router-dom";
 import SeoHead from "@/components/SeoHead";
 import JsonLd from "@/components/JsonLd";
@@ -306,8 +307,8 @@ const SerrurierAgreeAssurance = () => {
                 </thead>
                 <tbody>
                   {[
-                    ["Ouverture de porte", "89€", "Oui"],
-                    ["Changement de cylindre", "149€", "Oui"],
+                    ["Porte simple claquée à Lille, de jour", formatOpeningRate(OPENING_RATES.closed, "day") + " TTC", "Oui"],
+                    ["Changement de cylindre", "Sur devis", "Oui"],
                     ["Mise en sécurité après effraction", "Sur devis", "Oui"],
                   ].map((r) => (
                     <tr key={r[0]} className="border-t">
@@ -320,7 +321,7 @@ const SerrurierAgreeAssurance = () => {
               </table>
             </div>
             <p className="text-sm text-muted-foreground mt-4">
-              Déplacement inclus · Devis avant intervention · Garantie 2 ans.
+              Le forfait porte claquée inclut le déplacement à Lille et la main-d’œuvre, hors pièces.
               Voir la <Link to="/tarifs" className="text-primary font-semibold hover:underline">grille tarifaire complète</Link>.
             </p>
           </div>
