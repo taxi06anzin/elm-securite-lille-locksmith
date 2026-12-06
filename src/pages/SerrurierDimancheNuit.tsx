@@ -25,7 +25,7 @@ const faqItems = [
   {
     question: "Faut-il payer un supplément pour le déplacement de nuit ?",
     answer:
-      `Le déplacement est inclus dans les forfaits affichés pour Lille. ${MEL_TRAVEL_RULE} ${OUTSIDE_MEL}`,
+      `Le déplacement est inclus dans les forfaits affichés pour Lille, Lomme et Hellemmes. ${MEL_TRAVEL_RULE} ${OUTSIDE_MEL}`,
   },
   {
     question: "Mon assurance rembourse-t-elle une intervention de nuit ?",

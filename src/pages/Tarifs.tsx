@@ -46,7 +46,7 @@ const Tarifs = () => {
                 Tarifs serrurier Lille – Prix annoncés avant intervention
               </h1>
               <p className="text-xl mb-8 opacity-90">
-                Forfaits TTC pour l’ouverture de porte à Lille. Deux créneaux, pas de cumul de majorations.
+                Forfaits TTC pour l’ouverture de porte à Lille, Lomme et Hellemmes. Deux créneaux, pas de cumul de majorations.
               </p>
               <CallButton size="lg" />
             </div>
@@ -82,7 +82,7 @@ const Tarifs = () => {
                 </div>
                 <h3 className="font-bold text-lg mb-2">Déplacement inclus</h3>
                 <p className="text-sm text-muted-foreground">
-                  Inclus dans les forfaits affichés pour Lille
+                  Inclus à Lille, Lomme et Hellemmes
                 </p>
               </div>
             </div>
@@ -93,7 +93,7 @@ const Tarifs = () => {
               </p>
 
               <h2 className="text-3xl font-bold mb-4 text-center">
-                Forfaits ouverture de porte à Lille (TTC)
+                Forfaits ouverture de porte : Lille, Lomme et Hellemmes (TTC)
               </h2>
               <div className="bg-card border rounded-lg shadow-card overflow-hidden mb-10">
                 <div className="overflow-x-auto">
