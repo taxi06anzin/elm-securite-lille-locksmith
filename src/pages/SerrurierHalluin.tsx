@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import OptimizedImage from "@/components/OptimizedImage";
 import { Link } from "react-router-dom";
@@ -33,7 +34,7 @@ const SerrurierHalluin = () => {
     },
     {
       question: "Quel est le tarif d'une ouverture de porte à Halluin ?",
-      answer: "À Halluin, l'ouverture de porte démarre à 89€ en journée, déplacement et diagnostic inclus. Sur les maisons ouvrières mitoyennes du centre comme sur les pavillons du Mont d'Halluin, nous cherchons toujours l'ouverture sans casse en priorité. Le prix est annoncé à l'avance avec un devis gratuit.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les maisons ouvrières mitoyennes du centre comme sur les pavillons du Mont d'Halluin, nous cherchons toujours l'ouverture sans casse en priorité. Le prix est annoncé à l'avance avec un devis gratuit.`,
     },
     {
       question: "Êtes-vous joignables la nuit et le dimanche à Halluin ?",
@@ -83,7 +84,7 @@ const SerrurierHalluin = () => {
               <div className="inline-flex items-center gap-3 bg-background/15 border border-background/25 rounded-lg px-5 py-3 mb-8 backdrop-blur-sm">
                 <Clock className="h-5 w-5 flex-shrink-0" />
                 <span className="font-semibold">
-                  Ouverture de porte dès 89€ · intervention en 20-30 min à Halluin
+                  Devis avant intervention · intervention en 20-30 min à Halluin
                 </span>
               </div>
               <CallButton size="lg" />

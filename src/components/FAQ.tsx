@@ -1,3 +1,4 @@
+import { CLOSED_DOOR_ANSWER } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { ChevronDown } from "lucide-react";
 
@@ -13,7 +14,7 @@ interface FAQProps {
 const defaultFAQItems: FAQItem[] = [
   {
     question: "Quel est le prix d'une ouverture de porte à Lille ?",
-    answer: "Le tarif pour une ouverture de porte à Lille commence à partir de 89€ TTC en journée. Ce prix inclut le déplacement, le diagnostic et l'ouverture sans casse si possible. Pour une intervention de nuit, week-end ou jour férié, des frais supplémentaires peuvent s'appliquer. Un devis gratuit vous est systématiquement proposé avant toute intervention."
+    answer: CLOSED_DOOR_ANSWER
   },
   {
     question: "Intervenez-vous la nuit et le dimanche ?",

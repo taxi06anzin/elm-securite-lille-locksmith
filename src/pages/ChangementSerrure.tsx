@@ -28,17 +28,17 @@ const ChangementSerrure = () => {
   const typesSerrures = [
     {
       nom: "Serrure 3 points",
-      prix: "À partir de 150€",
+      prix: "Sur devis",
       description: "Protection standard, idéale pour appartements"
     },
     {
       nom: "Serrure 5 points",
-      prix: "À partir de 250€",
+      prix: "Sur devis",
       description: "Sécurité renforcée pour maisons"
     },
     {
       nom: "Serrure haute sécurité A2P",
-      prix: "À partir de 350€",
+      prix: "Sur devis",
       description: "Protection maximale certifiée"
     }
   ];
@@ -56,7 +56,7 @@ const ChangementSerrure = () => {
       <JsonLd pageName="Changement de serrure" pageUrl="/changement-serrure" />
       <ServiceSchema 
         serviceName="Changement de serrure à Lille"
-        description="Changement de serrure et cylindre à Lille. Installation de serrures certifiées A2P, multipoints, haute sécurité. Intervention 24h/24. Tarif dès 150€ TTC pose comprise."
+        description="Changement de serrure et cylindre à Lille. Installation de serrures certifiées A2P, multipoints, haute sécurité. Intervention 24h/24. Chiffrage sur devis."
         serviceType="Locksmith"
         priceRange="€€"
         areaServed={["Lille", "Roubaix", "Tourcoing", "Villeneuve-d'Ascq", "Marcq-en-Barœul", "Lomme", "La Madeleine", "Lambersart"]}
@@ -258,7 +258,7 @@ const ChangementSerrure = () => {
           <FAQ items={[
             {
               question: "Combien coûte un changement de serrure à Lille ?",
-              answer: "Le prix d'un changement de serrure à Lille dépend du type : à partir de 150€ pour une serrure 3 points, 250€ pour une 5 points, et 350€ pour une serrure haute sécurité A2P. Ces tarifs incluent le matériel et la pose. Un devis gratuit est systématiquement établi avant intervention dans tous les quartiers de Lille et la MEL."
+              answer: "Le changement de serrure est chiffré sur devis selon le modèle, le nombre de points, le matériel et la pose. Le devis est établi avant les travaux."
             },
             {
               question: "Faut-il changer toute la serrure ou juste le cylindre ?",

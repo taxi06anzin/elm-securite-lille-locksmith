@@ -19,7 +19,7 @@ const faqItems = [
   {
     question: "Combien coûte une mise en sécurité après effraction ?",
     answer:
-      "La sécurisation est réalisée sur devis gratuit, car chaque effraction est différente (porte forcée, serrure arrachée, encadrement endommagé). À titre indicatif, une ouverture débute à 89€ et un remplacement de serrure dès 149€. Le tarif exact est toujours annoncé avant l'intervention, et la facture conforme est fournie pour votre assurance.",
+      "La mise en sécurité après effraction est chiffrée sur devis selon les dégâts et les pièces nécessaires. Une facture détaillée vous est remise.",
   },
   {
     question: "Intervenez-vous la nuit après une effraction ?",
@@ -256,8 +256,7 @@ const MiseEnSecuriteEffraction = () => {
               <h2 className="text-3xl font-bold mb-3">Combien coûte une mise en sécurité ?</h2>
               <p className="text-muted-foreground mb-6">
                 La <strong>sécurisation est réalisée sur devis gratuit</strong>, car chaque effraction est différente.
-                À titre indicatif, une ouverture débute <strong>dès 89€</strong> et un remplacement de serrure{" "}
-                <strong>dès 149€</strong>, déplacement inclus. L'intervention est possible la nuit comme le jour :
+                La mise en sécurité et le remplacement éventuel d’une serrure sont chiffrés sur devis. L'intervention est possible la nuit comme le jour :
                 découvrez le{" "}
                 <Link to="/serrurier-dimanche-nuit-lille" className="text-primary font-semibold hover:underline">serrurier nuit & dimanche</Link>.
                 Le prix exact est toujours annoncé avant l'intervention.

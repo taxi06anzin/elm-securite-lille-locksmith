@@ -1,3 +1,4 @@
+import { OPENING_RATES, formatOpeningRate, CLOSED_DOOR_ANSWER } from "@/config/tarifs";
 import TrustBadges from "@/components/TrustBadges";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
@@ -25,12 +26,12 @@ const SerrurierLilleCentre = () => {
   const interventionsTypes = [
     {
       titre: "Ouverture porte claquée",
-      prix: "89 €",
+      prix: formatOpeningRate(OPENING_RATES.closed, "day") + " TTC (jour)",
       desc: "Méthode non destructive (radio, crochetage). 95% des portes du centre s'ouvrent sans aucune dégradation.",
     },
     {
       titre: "Changement de cylindre A2P",
-      prix: "Dès 149 €",
+      prix: "Sur devis",
       desc: "Gamme complète Point Fort Fichet (Vertige, Forge, Primlock) + A2P★ à A2P★★★. Pose en 15 min.",
     },
     {
@@ -54,7 +55,7 @@ const SerrurierLilleCentre = () => {
     {
       question: "Quel est le prix d'une ouverture de porte claquée dans le centre de Lille ?",
       answer:
-        "Une ouverture de porte claquée non verrouillée à Lille-Centre démarre à 89€ TTC en journée (8h-19h, lundi-samedi). Une majoration de 30% s'applique le soir et la nuit (20h-8h), 50% les dimanches et jours fériés. Le tarif est toujours annoncé avant intervention.",
+        CLOSED_DOOR_ANSWER,
     },
     {
       question: "Êtes-vous concessionnaire officiel Point Fort Fichet à Lille ?",

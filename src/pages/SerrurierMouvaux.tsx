@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -33,7 +34,7 @@ const SerrurierMouvaux = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Mouvaux ?",
-      answer: "À Mouvaux, l'ouverture d'une porte claquée démarre à 89€ TTC en journée, déplacement et diagnostic compris. Sur les maisons et villas des Hauts-Champs ou du Parc du Hautmont, équipées de portes multipoints, un devis gratuit est établi avant toute intervention, sans surprise sur le tarif final."
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les maisons et villas des Hauts-Champs ou du Parc du Hautmont, équipées de portes multipoints, un devis gratuit est établi avant toute intervention, sans surprise sur le tarif final.`
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Mouvaux ?",
@@ -71,7 +72,7 @@ const SerrurierMouvaux = () => {
               </p>
               <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-lg bg-white/15 text-secondary-foreground font-semibold">
                 <Clock className="h-5 w-5" />
-                Ouverture de porte dès 89€ · intervention en 20-30 min à Mouvaux
+                Devis avant intervention · intervention en 20-30 min à Mouvaux
               </div>
               <CallButton size="lg" />
             </div>

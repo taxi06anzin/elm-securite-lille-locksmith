@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -33,7 +34,7 @@ const SerrurierWattignies = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Wattignies ?",
-      answer: "À Wattignies, comptez à partir de 89€ TTC pour une ouverture de porte en journée, déplacement inclus. Sur les pavillons de Noirignon comme sur les commerces du centre, le devis est communiqué avant l'intervention. Le tarif d'un changement de cylindre dépend du modèle posé, du standard au renforcé."
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les pavillons de Noirignon comme sur les commerces du centre, le devis est communiqué avant l'intervention. Le tarif d'un changement de cylindre dépend du modèle posé, du standard au renforcé.`
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Wattignies ?",
@@ -71,7 +72,7 @@ const SerrurierWattignies = () => {
               </p>
               <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-lg bg-white/15 text-secondary-foreground font-semibold">
                 <Clock className="h-5 w-5" />
-                Ouverture de porte dès 89€ · intervention en 20-30 min à Wattignies
+                Devis avant intervention · intervention en 20-30 min à Wattignies
               </div>
               <CallButton size="lg" />
             </div>

@@ -180,7 +180,7 @@ const PorteBlindee = () => {
                     <li>✓ Idéal pour appartements</li>
                   </ul>
                   <div className="mt-6 text-center">
-                    <div className="text-2xl font-bold text-primary">À partir de 800€</div>
+                    <div className="text-2xl font-bold text-primary">Sur devis</div>
                   </div>
                 </div>
 
@@ -207,7 +207,7 @@ const PorteBlindee = () => {
           <FAQ items={[
             {
               question: "Quelle différence entre blindage de porte et porte blindée ?",
-              answer: "Le blindage de porte consiste à renforcer votre porte existante avec une plaque d'acier et des renforts (à partir de 800€). La porte blindée est un bloc-porte complet neuf avec structure en acier certifiée A2P (à partir de 1500€). Le blindage convient aux budgets serrés, la porte blindée offre une sécurité maximale reconnue par les assurances."
+              answer: "Le blindage de porte consiste à renforcer votre porte existante avec une plaque d'acier et des renforts. La porte blindée est un bloc-porte complet neuf avec structure en acier certifiée A2P. Le blindage convient aux budgets serrés, la porte blindée offre une sécurité maximale reconnue par les assurances."
             },
             {
               question: "Qu'est-ce que la certification A2P pour une porte blindée ?",

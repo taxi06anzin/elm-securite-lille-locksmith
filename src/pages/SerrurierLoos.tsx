@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -21,7 +22,7 @@ const SerrurierLoos = () => {
     },
     {
       question: "Quel est le tarif d'une ouverture de porte à Loos ?",
-      answer: "L'ouverture de porte à Loos démarre à 89€ en journée, déplacement compris. Sur les maisons anciennes du Centre comme dans les logements proches du CHU de Lille et d'Eurasanté, le prix est annoncé avant l'intervention, et le règlement se fait une fois la porte ouverte.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les maisons anciennes du Centre comme dans les logements proches du CHU de Lille et d'Eurasanté, le prix est annoncé avant l'intervention, et le règlement se fait une fois la porte ouverte.`,
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Loos ?",
@@ -71,7 +72,7 @@ const SerrurierLoos = () => {
               </p>
               <div className="inline-flex items-center gap-2 bg-background/15 border border-secondary-foreground/20 rounded-lg px-4 py-2 mb-8">
                 <Clock className="h-5 w-5" />
-                <span className="font-semibold">Ouverture de porte dès 89€ · intervention en 20-30 min à Loos</span>
+                <span className="font-semibold">Devis avant intervention · intervention en 20-30 min à Loos</span>
               </div>
               <CallButton size="lg" />
             </div>

@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -33,7 +34,7 @@ const SerrurierPerenchies = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Pérenchies ?",
-      answer: "Une ouverture de porte à Pérenchies débute à 89€ TTC en journée, déplacement compris. Sur le bâti mixte de la commune — maisons anciennes du Bourg comme pavillons récents près de Lompret — le devis est annoncé avant l'intervention, qu'il s'agisse d'un cylindre standard ou d'une serrure multipoints à remplacer."
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur le bâti mixte de la commune — maisons anciennes du Bourg comme pavillons récents près de Lompret — le devis est annoncé avant l'intervention, qu'il s'agisse d'un cylindre standard ou d'une serrure multipoints à remplacer.`
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Pérenchies ?",
@@ -71,7 +72,7 @@ const SerrurierPerenchies = () => {
               </p>
               <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-lg bg-white/15 text-secondary-foreground font-semibold">
                 <Clock className="h-5 w-5" />
-                Ouverture de porte dès 89€ · intervention en 20-30 min à Pérenchies
+                Devis avant intervention · intervention en 20-30 min à Pérenchies
               </div>
               <CallButton size="lg" />
             </div>

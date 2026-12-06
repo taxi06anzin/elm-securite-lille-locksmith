@@ -27,7 +27,7 @@ const faqItems = [
   {
     question: "Combien coûte le déblocage d'une serrure à Lille ?",
     answer:
-      "L'intervention démarre dès 89€ TTC en journée, déplacement inclus, pour débloquer une serrure ou extraire une clé cassée. Si le cylindre doit être remplacé, comptez dès 149€. Une majoration s'applique la nuit et le dimanche. Le tarif est toujours annoncé au téléphone et confirmé par devis avant intervention : aucune surprise.",
+      "Le déblocage, l’extraction d’une clé ou le changement d’un cylindre sont chiffrés sur devis selon l’état de la serrure et les pièces nécessaires.",
   },
   {
     question: "Une serrure qui tourne dans le vide, est-ce réparable ?",
@@ -41,13 +41,13 @@ const SerrureBloqueeQueFaire = () => {
     <>
       <SeoHead
         title="Serrure bloquée : que faire ? Guide Lille | ELM SÉCURITÉ"
-        description="Serrure bloquée, clé qui ne tourne plus ou cassée ? Les gestes sûrs, les erreurs à éviter et le prix d'un déblocage (dès 89€) à Lille. ☎ 06 21 66 08 67"
+        description="Serrure bloquée, clé qui ne tourne plus ou cassée ? Les gestes sûrs, les erreurs à éviter et le prix d'un déblocage à Lille. ☎ 06 21 66 08 67"
         canonical="https://serrurier-urgence-lille.fr/serrure-bloquee-que-faire"
       />
       <JsonLd pageName="Serrure bloquée : que faire" pageUrl="/serrure-bloquee-que-faire" />
       <ServiceSchema
         serviceName="Déblocage de serrure à Lille"
-        description="Déblocage de serrure et extraction de clé cassée sans casse à Lille en 20-30 min, dès 89€. Méthode non destructive privilégiée, devis avant intervention."
+        description="Déblocage de serrure et extraction de clé cassée sans casse à Lille en 20-30 min. Méthode non destructive privilégiée, devis avant intervention."
         serviceType="Dépannage serrurerie"
         priceRange="€€"
         areaServed={["Lille", "Roubaix", "Tourcoing", "Villeneuve-d'Ascq", "Marcq-en-Barœul", "La Madeleine"]}
@@ -123,7 +123,7 @@ const SerrureBloqueeQueFaire = () => {
               <p className="text-muted-foreground mb-8 leading-relaxed">
                 Avant tout appel, quelques gestes simples débloquent souvent une serrure récalcitrante.
                 La règle d'or : <strong>opérez en douceur</strong>. Une clé que l'on force se tord, puis casse,
-                et transforme un déblocage à 89€ en remplacement complet.
+                et transforme un déblocage simple en remplacement complet.
               </p>
               <ol className="space-y-4">
                 {[
@@ -233,10 +233,7 @@ const SerrureBloqueeQueFaire = () => {
             <Euro className="h-10 w-10 text-primary mx-auto mb-3" aria-hidden="true" />
             <h2 className="text-3xl font-bold mb-3">Combien coûte le déblocage d'une serrure ?</h2>
             <p className="text-muted-foreground mb-6">
-              À Lille, comptez une <strong>intervention dès 89€</strong> en journée (déplacement inclus) pour
-              débloquer une serrure ou extraire une clé cassée, et un{" "}
-              <strong>changement de cylindre dès 149€</strong> si le mécanisme est hors d'usage. Une majoration
-              s'applique la nuit et le dimanche. Le prix exact est annoncé au téléphone et confirmé par devis
+              Le déblocage, l’extraction d’une clé et le remplacement d’un cylindre sont chiffrés sur devis. Le prix exact est annoncé et confirmé par devis
               avant intervention. Consultez la{" "}
               <Link to="/tarifs" className="text-primary font-semibold hover:underline">grille tarifaire</Link>.
             </p>

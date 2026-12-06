@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -32,7 +33,7 @@ const SerrurierWasquehal = () => {
     },
     {
       question: "Quel prix pour une ouverture de porte à Wasquehal ?",
-      answer: "L'ouverture de porte à Wasquehal commence à 89€ en journée, déplacement et diagnostic compris. Sur un pavillon du Triez comme sur un appartement proche du centre, nous tentons d'abord l'ouverture sans casse. Le tarif est communiqué à l'avance et confirmé par un devis gratuit avant toute manipulation.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur un pavillon du Triez comme sur un appartement proche du centre, nous tentons d'abord l'ouverture sans casse. Le tarif est communiqué à l'avance et confirmé par un devis gratuit avant toute manipulation.`,
     },
     {
       question: "Dépannez-vous la nuit et le dimanche à Wasquehal ?",
@@ -71,7 +72,7 @@ const SerrurierWasquehal = () => {
               <div className="inline-flex items-center gap-3 bg-background/15 border border-background/25 rounded-lg px-5 py-3 mb-8 backdrop-blur-sm">
                 <Clock className="h-5 w-5 flex-shrink-0" />
                 <span className="font-semibold">
-                  Ouverture de porte dès 89€ · intervention en 20-30 min à Wasquehal
+                  Devis avant intervention · intervention en 20-30 min à Wasquehal
                 </span>
               </div>
               <CallButton size="lg" />
