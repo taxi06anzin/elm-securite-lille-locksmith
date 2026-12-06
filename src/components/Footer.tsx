@@ -49,7 +49,7 @@ const Footer = () => {
               </div>
               <div className="flex items-start gap-2">
                 <Mail className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                <a href="mailto:elmsecuritemolinel@gmail.com" className="hover:underline">
+                <a href="mailto:elmsecuritemolinel@gmail.com" className="min-w-0 [overflow-wrap:anywhere] hover:underline">
                   elmsecuritemolinel@gmail.com
                 </a>
               </div>
