@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
+import { REFUSED_QUOTE, OUTSIDE_MEL } from "@/config/tarifs";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { CallButton } from "@/components/ui/button-variants";
@@ -13,7 +14,7 @@ const Contact = () => {
         <title>Contact serrurier Lille 24/7 | ELM SÉCURITÉ</title>
         <meta 
           name="description" 
-          content="Contactez ELM SÉCURITÉ, serrurier à Lille. ☎ 06 21 66 08 67. Disponible 24/7. 143 Rue du Molinel, 59800 Lille. Devis gratuit." 
+          content="Contactez ELM SÉCURITÉ, serrurier à Lille. ☎ 06 21 66 08 67. Disponible 24/7. 143 Rue du Molinel, 59800 Lille. Demande de devis." 
         />
         <link rel="canonical" href="https://serrurier-urgence-lille.fr/contact/" />
       </Helmet>
@@ -42,8 +43,9 @@ const Contact = () => {
           <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {/* Demande de devis */}
             <div id="demande-devis">
-              <h2 className="text-3xl font-bold mb-8">Demander un devis gratuit</h2>
+              <h2 className="text-3xl font-bold mb-8">Demander un devis</h2>
               <ContactForm />
+              <p className="mt-4 text-sm text-muted-foreground">{REFUSED_QUOTE} {OUTSIDE_MEL}</p>
               
               <div className="mt-8 p-6 bg-muted rounded-lg">
                 <h3 className="font-bold mb-3">Après votre envoi dans WhatsApp ou par e-mail</h3>
@@ -62,7 +64,7 @@ const Contact = () => {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-bold text-primary">4.</span>
-                    <span>Devis gratuit sur place avant toute intervention</span>
+                    <span>Devis détaillé avant toute intervention</span>
                   </li>
                 </ol>
               </div>

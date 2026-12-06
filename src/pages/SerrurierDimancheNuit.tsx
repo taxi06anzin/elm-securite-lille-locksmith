@@ -1,4 +1,4 @@
-import { OPENING_RATES, formatOpeningRate, CLOSED_DOOR_ANSWER, DAY_HOURS, AFTER_HOURS } from "@/config/tarifs";
+import { OPENING_RATES, formatOpeningRate, CLOSED_DOOR_ANSWER, DAY_HOURS, AFTER_HOURS, MEL_TRAVEL_RULE, OUTSIDE_MEL } from "@/config/tarifs";
 import { Link } from "react-router-dom";
 import SeoHead from "@/components/SeoHead";
 import JsonLd from "@/components/JsonLd";
@@ -25,7 +25,7 @@ const faqItems = [
   {
     question: "Faut-il payer un supplément pour le déplacement de nuit ?",
     answer:
-      "Le forfait de déplacement est déjà inclus dans le tarif annoncé. Nous ne facturons jamais de frais cachés : le montant communiqué avant l'intervention est celui qui figure sur la facture, conforme pour votre assurance.",
+      `Le déplacement est inclus dans les forfaits affichés pour Lille. ${MEL_TRAVEL_RULE} ${OUTSIDE_MEL}`,
   },
   {
     question: "Mon assurance rembourse-t-elle une intervention de nuit ?",
@@ -87,7 +87,7 @@ const SerrurierDimancheNuit = () => {
               </div>
               <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm">
                 <li className="flex items-center gap-2"><Clock className="h-4 w-4" aria-hidden="true" /> Garde 24h/24</li>
-                <li className="flex items-center gap-2"><Euro className="h-4 w-4" aria-hidden="true" /> {formatOpeningRate(OPENING_RATES.closed, "afterHours")} TTC (porte claquée, nuit)</li>
+                <li className="flex items-center gap-2"><Euro className="h-4 w-4" aria-hidden="true" /> {formatOpeningRate(OPENING_RATES.closed, "afterHours")} TTC à Lille (porte claquée, nuit)</li>
                 <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Agréé assurances</li>
               </ul>
             </div>
