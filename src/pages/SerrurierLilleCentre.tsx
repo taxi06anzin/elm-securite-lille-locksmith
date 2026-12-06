@@ -188,11 +188,11 @@ const SerrurierLilleCentre = () => {
               <h2 className="text-3xl font-bold mb-8 text-center">
                 Nos interventions à Lille-Centre
               </h2>
-              <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                 {interventionsTypes.map((s) => (
-                  <div key={s.titre} className="bg-background rounded-lg p-6 border-l-4 border-primary shadow-sm">
-                    <div className="flex items-start justify-between gap-4 mb-3">
-                      <h3 className="font-bold text-lg">{s.titre}</h3>
+                  <div key={s.titre} className="min-w-0 bg-background rounded-lg p-4 sm:p-6 border-l-4 border-primary shadow-sm">
+                    <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:justify-between sm:gap-4 mb-3">
+                      <h3 className="min-w-0 break-words font-bold text-lg">{s.titre}</h3>
                       <span className="text-primary font-bold whitespace-nowrap">{s.prix}</span>
                     </div>
                     <p className="text-sm text-muted-foreground">{s.desc}</p>
