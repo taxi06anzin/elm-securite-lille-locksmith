@@ -21,7 +21,7 @@ const EmergencyCallBar = () => {
       {/* Ligne info délai */}
       <div className="flex items-center justify-center gap-1.5 bg-urgent/10 py-1 text-xs font-semibold text-urgent">
         <Clock className="h-3 w-3" aria-hidden="true" />
-        <span>Intervention en 20-30 min à Lille</span>
+        <span>Urgence : délai confirmé par téléphone</span>
       </div>
       {/* Ligne CTA */}
       <div className="grid grid-cols-[1fr_auto] gap-0">
@@ -41,7 +41,7 @@ const EmergencyCallBar = () => {
           aria-label={`Appeler ELM Sécurité au ${PHONE_DISPLAY}`}
         >
           <Phone className="h-6 w-6 motion-safe:animate-pulse" aria-hidden="true" />
-          <span>Appeler {PHONE_DISPLAY}</span>
+          <span>Appeler le serrurier</span>
         </a>
         <a
           href={WHATSAPP_URL}

@@ -76,3 +76,14 @@ All colors MUST be HSL.
     text-rendering: optimizeLegibility;
   }
 }
+
+/* Le titre de la section reste visible sous l’en-tête fixe après un lien de devis. */
+main [id="contact"], main #demande-devis {
+  scroll-margin-top: 12rem;
+}
+@media (max-width: 767px) {
+  main [id="contact"], main #demande-devis { scroll-margin-top: 11rem; }
+}
+@media (max-width: 639px) {
+  main h1 { font-size: clamp(1.875rem, 7.5vw, 2.5rem); line-height: 1.14; overflow-wrap: anywhere; }
+}

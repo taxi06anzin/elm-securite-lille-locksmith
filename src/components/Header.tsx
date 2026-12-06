@@ -1,27 +1,28 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Menu, X, MapPin, Clock, Mail, Star } from "lucide-react";
 import { CallButton } from "./ui/button-variants";
 import { Button } from "./ui/button";
-import { PHONE_HREF, PHONE_DISPLAY, WHATSAPP_URL } from "@/config/site";
+import { CONTACT_EMAIL, PHONE_HREF, PHONE_DISPLAY, WHATSAPP_URL } from "@/config/site";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   const services = [
-    { name: "Dépannage 24/7", href: "/depannage-serrurerie" },
-    { name: "Ouverture de porte", href: "/ouverture-porte" },
-    { name: "Changement de serrure", href: "/changement-serrure" },
-    { name: "Portes blindées", href: "/porte-blindee" },
-    { name: "Serrurier Fichet Lille", href: "/fichet-lille" },
-    { name: "Serrure A2P & 3 points", href: "/serrure-a2p-3-points-lille" },
-    { name: "Urgence nuit & dimanche", href: "/serrurier-dimanche-nuit-lille" },
-    { name: "Serrurier agréé assurance", href: "/serrurier-agree-assurance-lille" },
-    { name: "Serrurier pas cher", href: "/serrurier-pas-cher" },
+    { name: "Dépannage 24/7", href: "/depannage-serrurerie/" },
+    { name: "Ouverture de porte", href: "/ouverture-porte/" },
+    { name: "Changement de serrure", href: "/changement-serrure/" },
+    { name: "Portes blindées", href: "/porte-blindee/" },
+    { name: "Serrurier Fichet Lille", href: "/fichet-lille/" },
+    { name: "Serrure A2P & 3 points", href: "/serrure-a2p-3-points-lille/" },
+    { name: "Urgence nuit & dimanche", href: "/serrurier-dimanche-nuit-lille/" },
+    { name: "Serrurier agréé assurance", href: "/serrurier-agree-assurance-lille/" },
+    { name: "Serrurier pas cher", href: "/serrurier-pas-cher/" },
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-background border-b shadow-sm">
+    <header onKeyDown={(e) => { if (e.key === "Escape" && mobileMenuOpen) { setMobileMenuOpen(false); menuButton.current?.focus(); } }} className="sticky top-0 z-50 bg-background border-b shadow-sm">
       {/* Top bar urgence */}
       <div className="bg-gradient-primary text-primary-foreground py-2">
         <div className="container mx-auto px-4">
@@ -45,7 +46,7 @@ const Header = () => {
             </div>
             <div className="flex items-center gap-2">
               <MapPin className="h-4 w-4" />
-              <span>Intervention en 20-30 min à Lille et MEL</span>
+              <span>Délai confirmé à l’appel</span>
             </div>
             <a href={PHONE_HREF} className="flex items-center gap-2 font-bold hover:underline">
               <Phone className="h-4 w-4" />
@@ -62,9 +63,9 @@ const Header = () => {
               </svg>
               WhatsApp
             </a>
-            <a href="mailto:elmsecuritemolinel@gmail.com" className="hidden md:flex items-center gap-2 hover:underline">
+            <a href={"mailto:" + CONTACT_EMAIL} className="hidden md:flex items-center gap-2 hover:underline">
               <Mail className="h-4 w-4" />
-              elmsecuritemolinel@gmail.com
+              {CONTACT_EMAIL}
             </a>
           </div>
         </div>
@@ -109,13 +110,13 @@ const Header = () => {
                 ))}
               </div>
             </div>
-            <Link to="/tarifs" className="text-foreground hover:text-primary transition-colors">
+            <Link to="/tarifs/" className="text-foreground hover:text-primary transition-colors">
               Tarifs
             </Link>
-            <Link to="/villes-couvertes" className="text-foreground hover:text-primary transition-colors">
+            <Link to="/villes-couvertes/" className="text-foreground hover:text-primary transition-colors">
               Villes couvertes
             </Link>
-            <Link to="/contact" className="text-foreground hover:text-primary transition-colors">
+            <Link to="/contact/" className="text-foreground hover:text-primary transition-colors">
               Contact
             </Link>
             <CallButton />
@@ -134,6 +135,7 @@ const Header = () => {
             <Button
               variant="ghost"
               size="icon"
+              ref={menuButton}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
               aria-expanded={mobileMenuOpen}
@@ -145,7 +147,7 @@ const Header = () => {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-4 pb-4 space-y-3 border-t pt-4">
+          <div className="max-h-[55dvh] overflow-y-auto lg:hidden mt-4 pb-4 space-y-3 border-t pt-4">
             <Link
               to="/"
               className="block py-2 text-foreground hover:text-primary transition-colors"
@@ -164,21 +166,21 @@ const Header = () => {
               </Link>
             ))}
             <Link
-              to="/tarifs"
+              to="/tarifs/"
               className="block py-2 text-foreground hover:text-primary transition-colors"
               onClick={() => setMobileMenuOpen(false)}
             >
               Tarifs
             </Link>
             <Link
-              to="/villes-couvertes"
+              to="/villes-couvertes/"
               className="block py-2 text-foreground hover:text-primary transition-colors"
               onClick={() => setMobileMenuOpen(false)}
             >
               Villes couvertes
             </Link>
             <Link
-              to="/contact"
+              to="/contact/"
               className="block py-2 text-foreground hover:text-primary transition-colors"
               onClick={() => setMobileMenuOpen(false)}
             >

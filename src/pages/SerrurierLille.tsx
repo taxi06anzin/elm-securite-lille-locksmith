@@ -28,41 +28,41 @@ const SerrurierLille = () => {
   return (
     <>
       <Helmet>
-        <title>Serrurier Lille – Dépannage immédiat 24h/24 | ELM SÉCURITÉ</title>
+        <title>Serrurier à Lille : quartiers et zones d’intervention | ELM SÉCURITÉ</title>
         <meta 
           name="description" 
-          content="Serrurier à Lille 24h/24, 7j/7. Intervention rapide en 20-30 min dans tous les quartiers : ouverture, serrure, porte blindée ☎ 06 21 66 08 67" 
+          content="Quels quartiers de Lille couvre ELM Sécurité ? Consultez les zones desservies pour une ouverture de porte, un changement de serrure ou un devis." 
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://serrurier-urgence-lille.fr/serrurier-lille/" />
         
         {/* Open Graph */}
-        <meta property="og:title" content="Serrurier Lille – Dépannage immédiat 24h/24 | ELM SÉCURITÉ" />
+        <meta property="og:title" content="Serrurier à Lille : quartiers et zones d’intervention | ELM SÉCURITÉ" />
         <meta property="og:description" content="Serrurier à Lille disponible 24h/24. Intervention rapide dans tous les quartiers." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://serrurier-urgence-lille.fr/serrurier-lille/" />
 
         {/* Twitter Card */}
-        <meta name="twitter:title" content="Serrurier Lille – Dépannage immédiat 24h/24" />
+        <meta name="twitter:title" content="Serrurier à Lille : quartiers et zones d’intervention" />
         <meta name="twitter:description" content="Serrurier à Lille disponible 24h/24. Intervention rapide." />
       </Helmet>
       <JsonLd pageName="Serrurier Lille" pageUrl="/serrurier-lille" />
       
       <div className="min-h-screen bg-background">
-        <Breadcrumb items={[{ label: "Villes couvertes", path: "/villes-couvertes" }, { label: "Serrurier Lille", path: "/serrurier-lille" }]} />
+        <Breadcrumb items={[{ label: "Villes couvertes", path: "/villes-couvertes/" }, { label: "Serrurier Lille", path: "/serrurier-lille/" }]} />
         
         <section className="relative py-20 bg-gradient-to-br from-secondary to-primary">
           <div className="container mx-auto px-4 text-secondary-foreground">
             <div className="max-w-3xl">
               <h1 className="text-5xl font-bold mb-6">
-                Serrurier Lille – Dépannage immédiat 24h/24
+                Serrurier à Lille : quartiers et zones d’intervention
               </h1>
               <p className="text-xl mb-8 opacity-90">
-                ELM SÉCURITÉ intervient dans tous les quartiers de Lille (59000, 59800) pour les <a href="/ouverture-porte" className="text-accent-foreground hover:underline font-semibold">ouvertures de portes</a>, 
+                ELM SÉCURITÉ intervient dans tous les quartiers de Lille (59000, 59800) pour les <a href="/ouverture-porte/" className="text-accent-foreground hover:underline font-semibold">ouvertures de portes</a>, 
                 remplacements de cylindres, réparations urgentes et sécurisations après incident. 
                 Nos interventions s'adaptent au type de mécanisme et au niveau de sécurité installé : serrure simple, multipoints, haute sécurité ou système compatible Fichet. 
                 Chaque action suit une méthode définie pour réduire les risques de dommage sur la porte ou le cadre. 
-                Service disponible nuit, dimanche et jours fériés dans toute la Métropole Européenne de Lille (59260).
+                Service disponible nuit, dimanche et jours fériés dans toute la Métropole Européenne de Lille.
               </p>
               <CallButton size="lg" />
             </div>
@@ -80,11 +80,11 @@ const SerrurierLille = () => {
             </h2>
             
             <p className="text-muted-foreground mb-8 max-w-4xl mx-auto text-center">
-              Notre <a href="/depannage-serrurerie" className="text-primary hover:underline font-semibold">serrurier d'urgence</a> couvre l'ensemble de la ville de Lille et ses quartiers : 
+              Notre <a href="/depannage-serrurerie/" className="text-primary hover:underline font-semibold">serrurier d'urgence</a> couvre l'ensemble de la ville de Lille et ses quartiers : 
               Lille-Centre (59000, 59800), Vieux-Lille, Wazemmes, Vauban-Esquermes, 
               Bois-Blancs, Fives, Moulins, Lille-Sud, Saint-Maurice Pellevoisin, Hellemmes et Lomme. 
               Ces zones sont traitées en priorité grâce à la proximité directe et aux accès rapides par les grands axes (A1, A25, périphérique). 
-              Nous intervenons également dans toute la <a href="/villes-couvertes" className="text-primary hover:underline font-semibold">Métropole Européenne de Lille</a> (59260) en moins de 30 minutes.
+              Nous intervenons également dans toute la <a href="/villes-couvertes/" className="text-primary hover:underline font-semibold">Métropole Européenne de Lille</a> ; le délai est confirmé à l’appel.
             </p>
 
             <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
@@ -111,8 +111,8 @@ const SerrurierLille = () => {
                 Ouverture de porte à Lille sans casse
               </h2>
               <p className="mb-6 text-muted-foreground">
-                Notre serrurier à Lille privilégie systématiquement les techniques d'<a href="/ouverture-porte" className="text-primary hover:underline font-semibold">ouverture de porte sans destruction</a> 
-                lorsque cela est techniquement réalisable. Dans 90% des cas, aucun dommage n'est causé à votre porte, serrure ou bâti. 
+                Notre serrurier à Lille privilégie systématiquement les techniques d'<a href="/ouverture-porte/" className="text-primary hover:underline font-semibold">ouverture de porte sans destruction</a> 
+                lorsque cela est techniquement réalisable.  
                 Cette approche permet d'économiser les frais de remplacement et de préserver l'intégrité de votre installation.
               </p>
 
@@ -138,10 +138,10 @@ const SerrurierLille = () => {
                 <div>
                   <p className="text-muted-foreground mb-6">
                     En cas de perte des clés, de dysfonctionnement ou après une tentative d'effraction, 
-                    le <a href="/changement-serrure" className="text-primary hover:underline font-semibold">remplacement du cylindre ou de la serrure</a> 
+                    le <a href="/changement-serrure/" className="text-primary hover:underline font-semibold">remplacement du cylindre ou de la serrure</a> 
                     assure un retour à un accès sécurisé de votre logement ou local professionnel à Lille (59000, 59800). 
                     Plusieurs modèles peuvent être installés selon vos besoins de sécurité et votre budget. 
-                    Pour une sécurité maximale, nous proposons également l'installation de <a href="/porte-blindee" className="text-primary hover:underline font-semibold">portes blindées certifiées</a>.
+                    Pour une sécurité maximale, nous proposons également l'installation de <a href="/porte-blindee/" className="text-primary hover:underline font-semibold">portes blindées certifiées</a>.
                   </p>
 
                   <div className="bg-background border-l-4 border-primary p-4 rounded-lg">
@@ -176,7 +176,7 @@ const SerrurierLille = () => {
               <p className="text-center text-muted-foreground mb-12">
                 Suite à une effraction, tentative de cambriolage ou tout autre incident ayant endommagé votre porte ou serrure à Lille, 
                 notre serrurier intervient rapidement pour sécuriser votre logement. Une solution temporaire ou définitive peut être posée 
-                pour sécuriser l'ouverture jusqu'à la réparation complète. Nous proposons également des <a href="/porte-blindee" className="text-primary hover:underline font-semibold">solutions de blindage</a> 
+                pour sécuriser l'ouverture jusqu'à la réparation complète. Nous proposons également des <a href="/porte-blindee/" className="text-primary hover:underline font-semibold">solutions de blindage</a> 
                 pour renforcer durablement la sécurité de votre domicile dans tous les quartiers de Lille (59000, 59800).
               </p>
 

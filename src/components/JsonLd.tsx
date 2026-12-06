@@ -6,9 +6,9 @@ interface JsonLdProps {
   pageUrl?: string;
 }
 
-const JsonLd = ({ pageName, pageUrl }: JsonLdProps) => {
+const JsonLd = (_props: JsonLdProps) => {
   const baseUrl = "https://serrurier-urgence-lille.fr";
-  const fullUrl = pageUrl ? `${baseUrl}${pageUrl}` : baseUrl;
+
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -23,7 +23,7 @@ const JsonLd = ({ pageName, pageUrl }: JsonLdProps) => {
     ],
     "image": `${baseUrl}/og-image.jpg`,
     "@id": `${baseUrl}/#business`,
-    "url": fullUrl,
+    "url": `${baseUrl}/`,
     "telephone": "+33621660867",
     "legalName": "ELM SÉCURITÉ",
     "vatID": "FR13948562095",
@@ -34,7 +34,7 @@ const JsonLd = ({ pageName, pageUrl }: JsonLdProps) => {
     ],
     "priceRange": "€€",
     "description":
-      "Concessionnaire officiel Point Fort Fichet à Lille, ELM Sécurité est le seul Point Fort Fichet de Lille disponible 24h/24 et 7j/7. Certifié par les assurances. Intervention en 15-30 minutes.",
+      "Point Fort Fichet à Lille : dépannage de serrurerie, remplacement de serrures et pose de portes blindées.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "143 Rue du Molinel",
@@ -95,7 +95,7 @@ const JsonLd = ({ pageName, pageUrl }: JsonLdProps) => {
           "itemOffered": {
             "@type": "Service",
             "name": "Ouverture de porte claquée",
-            "description": "Ouverture sans casse en 20 minutes",
+            "description": "Ouverture sans casse lorsque la serrure le permet",
           },
         },
         {
@@ -123,13 +123,6 @@ const JsonLd = ({ pageName, pageUrl }: JsonLdProps) => {
           },
         },
       ],
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.7",
-      "reviewCount": 65,
-      "bestRating": "5",
-      "worstRating": "1",
     },
     "sameAs": [
       GOOGLE_BUSINESS_URL,

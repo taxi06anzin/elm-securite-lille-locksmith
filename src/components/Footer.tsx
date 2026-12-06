@@ -89,62 +89,62 @@ const Footer = () => {
             <h3 className="text-xl font-bold mb-4">Nos services</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/depannage-serrurerie" className="hover:underline">
+                <Link to="/depannage-serrurerie/" className="hover:underline">
                   Dépannage serrurier 24/7
                 </Link>
               </li>
               <li>
-                <Link to="/ouverture-porte" className="hover:underline">
+                <Link to="/ouverture-porte/" className="hover:underline">
                   Ouverture de porte
                 </Link>
               </li>
               <li>
-                <Link to="/changement-serrure" className="hover:underline">
+                <Link to="/changement-serrure/" className="hover:underline">
                   Changement de serrure
                 </Link>
               </li>
               <li>
-                <Link to="/porte-blindee" className="hover:underline">
+                <Link to="/porte-blindee/" className="hover:underline">
                   Portes blindées
                 </Link>
               </li>
               <li>
-                <Link to="/serrurier-pas-cher" className="hover:underline">
+                <Link to="/serrurier-pas-cher/" className="hover:underline">
                   Serrurier pas cher
                 </Link>
               </li>
               <li>
-                <Link to="/tarifs" className="hover:underline">
+                <Link to="/tarifs/" className="hover:underline">
                   Tarifs transparents
                 </Link>
               </li>
               <li>
-                <Link to="/serrurier-dimanche-nuit-lille" className="hover:underline">
+                <Link to="/serrurier-dimanche-nuit-lille/" className="hover:underline">
                   Urgence nuit &amp; dimanche
                 </Link>
               </li>
               <li>
-                <Link to="/serrurier-agree-assurance-lille" className="hover:underline">
+                <Link to="/serrurier-agree-assurance-lille/" className="hover:underline">
                   Serrurier agréé assurance
                 </Link>
               </li>
               <li>
-                <Link to="/mise-en-securite-effraction-lille" className="hover:underline">
+                <Link to="/mise-en-securite-effraction-lille/" className="hover:underline">
                   Mise en sécurité effraction
                 </Link>
               </li>
               <li>
-                <Link to="/serrure-a2p-3-points-lille" className="hover:underline">
+                <Link to="/serrure-a2p-3-points-lille/" className="hover:underline">
                   Serrure A2P &amp; 3 points
                 </Link>
               </li>
               <li>
-                <Link to="/porte-claquee-que-faire" className="hover:underline">
+                <Link to="/porte-claquee-que-faire/" className="hover:underline">
                   Porte claquée : que faire
                 </Link>
               </li>
               <li>
-                <Link to="/serrure-bloquee-que-faire" className="hover:underline">
+                <Link to="/serrure-bloquee-que-faire/" className="hover:underline">
                   Serrure bloquée : que faire
                 </Link>
               </li>
@@ -156,24 +156,24 @@ const Footer = () => {
             <h3 className="text-xl font-bold mb-4">Nos spécialités</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/fichet-lille" className="hover:underline">
+                <Link to="/fichet-lille/" className="hover:underline">
                   Fichet Lille
                 </Link>
               </li>
               <li>
-                <Link to="/fichet-lille" className="hover:underline">
+                <Link to="/fichet-lille/" className="hover:underline">
                   Serrurier Fichet
                 </Link>
               </li>
               <li>
-                <Link to="/fichet-lille" className="hover:underline">
+                <Link to="/fichet-lille/" className="hover:underline">
                   Point Fort Fichet
                 </Link>
               </li>
               <li>Vitrerie</li>
               <li>Menuiserie</li>
               <li>
-                <Link to="/serrurier-pas-cher" className="hover:underline">
+                <Link to="/serrurier-pas-cher/" className="hover:underline">
                   Tarifs accessibles
                 </Link>
               </li>
@@ -206,8 +206,7 @@ const Footer = () => {
           <div className="text-sm text-secondary-foreground/90 space-y-2 max-w-2xl">
             <p className="font-semibold text-secondary-foreground">POINT FORT FICHET - ELM SÉCURITÉ</p>
             <p>Concessionnaire officiel Point Fort Fichet à Lille</p>
-            <p>Le seul Point Fort Fichet de Lille disponible 24h/24, 7j/7</p>
-            <p>Certifié par les compagnies d'assurance habitation</p>
+            <p>Dépannage de serrurerie : appelez pour confirmer le délai.</p>
             <address className="not-italic pt-2">
               143 Rue du Molinel<br />
               59800 Lille<br />
@@ -223,7 +222,7 @@ const Footer = () => {
         <div className="border-t border-secondary-foreground/20 mt-8 pt-8 text-center text-sm">
           <p>© {new Date().getFullYear()} POINT FORT FICHET - ELM SÉCURITÉ - Tous droits réservés</p>
           <p className="mt-2">
-            <Link to="/mentions-legales" className="hover:underline opacity-90">Mentions légales</Link>
+            <Link to="/mentions-legales/" className="hover:underline opacity-90">Mentions légales</Link>
           </p>
           <p className="mt-2 text-xs opacity-80">
             Serrurier, Dépannage, Métallerie, Vitrerie, Menuiserie à Lille et dans toute la MEL
