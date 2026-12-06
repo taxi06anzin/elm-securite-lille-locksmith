@@ -1,13 +1,10 @@
-import { createRoot, hydrateRoot } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 
 const rootElement = document.getElementById("root")!;
 
-// Si react-snap a pré-rendu la page, on hydrate le HTML existant.
-// Sinon (dev mode ou première visite sans pré-rendu), on rend normalement.
-if (rootElement.hasChildNodes()) {
-  hydrateRoot(rootElement, <App />);
-} else {
-  createRoot(rootElement).render(<App />);
-}
+// react-snap capture le DOM d’un rendu client, pas un rendu serveur React.
+// Conserver ce HTML jusqu’au démarrage, puis monter l’app sans hydratation
+// hasardeuse de la capture (les séparateurs de nœuds texte sont absents).
+createRoot(rootElement).render(<App />);

@@ -82,7 +82,7 @@ main [id="contact"], main #demande-devis {
   scroll-margin-top: 12rem;
 }
 @media (max-width: 767px) {
-  main [id="contact"], main #demande-devis { scroll-margin-top: 7rem; }
+  main [id="contact"], main #demande-devis { scroll-margin-top: 11rem; }
 }
 @media (max-width: 639px) {
   main h1 { font-size: clamp(1.875rem, 7.5vw, 2.5rem); line-height: 1.14; overflow-wrap: anywhere; }
