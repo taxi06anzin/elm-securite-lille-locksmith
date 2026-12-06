@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -21,7 +22,7 @@ const SerrurierMons = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Mons-en-Barœul ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Que ce soit pour un appartement d'une résidence rénovée du Nouveau Mons ou une maison du Vieux Mons, le tarif est annoncé clairement avant d'intervenir.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Que ce soit pour un appartement d'une résidence rénovée du Nouveau Mons ou une maison du Vieux Mons, le tarif est annoncé clairement avant d'intervenir.`,
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Mons-en-Barœul ?",

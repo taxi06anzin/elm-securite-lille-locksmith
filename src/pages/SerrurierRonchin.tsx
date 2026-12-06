@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -33,7 +34,7 @@ const SerrurierRonchin = () => {
     },
     {
       question: "Quel est le prix d'une ouverture de porte à Ronchin ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Le tarif vous est annoncé avant l'intervention et un devis gratuit vous est remis, que vous habitiez un pavillon du Vieux Ronchin ou un appartement en collectif près de la Marlière.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Le tarif vous est annoncé avant l'intervention et un devis gratuit vous est remis, que vous habitiez un pavillon du Vieux Ronchin ou un appartement en collectif près de la Marlière.`,
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Ronchin ?",

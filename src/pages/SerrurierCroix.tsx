@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -21,7 +22,7 @@ const SerrurierCroix = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Croix ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur les belles demeures bourgeoises proches du parc Barbieux comme sur les résidences rénovées de Croix-Centre, le tarif est annoncé avant toute intervention, sans surprise.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les belles demeures bourgeoises proches du parc Barbieux comme sur les résidences rénovées de Croix-Centre, le tarif est annoncé avant toute intervention, sans surprise.`,
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Croix ?",

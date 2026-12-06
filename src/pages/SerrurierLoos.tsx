@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -21,7 +22,7 @@ const SerrurierLoos = () => {
     },
     {
       question: "Quel est le tarif d'une ouverture de porte à Loos ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur les maisons anciennes du Centre comme dans les logements proches du CHU de Lille et d'Eurasanté, le prix est annoncé avant l'intervention, et le règlement se fait une fois la porte ouverte.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les maisons anciennes du Centre comme dans les logements proches du CHU de Lille et d'Eurasanté, le prix est annoncé avant l'intervention, et le règlement se fait une fois la porte ouverte.`,
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Loos ?",

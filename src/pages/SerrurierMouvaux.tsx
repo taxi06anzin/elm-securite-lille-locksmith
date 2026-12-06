@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -33,7 +34,7 @@ const SerrurierMouvaux = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Mouvaux ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur les maisons et villas des Hauts-Champs ou du Parc du Hautmont, équipées de portes multipoints, un devis gratuit est établi avant toute intervention, sans surprise sur le tarif final."
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les maisons et villas des Hauts-Champs ou du Parc du Hautmont, équipées de portes multipoints, un devis gratuit est établi avant toute intervention, sans surprise sur le tarif final.`
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Mouvaux ?",

@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import OptimizedImage from "@/components/OptimizedImage";
 import { Link } from "react-router-dom";
@@ -33,7 +34,7 @@ const SerrurierHalluin = () => {
     },
     {
       question: "Quel est le tarif d'une ouverture de porte à Halluin ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur les maisons ouvrières mitoyennes du centre comme sur les pavillons du Mont d'Halluin, nous cherchons toujours l'ouverture sans casse en priorité. Le prix est annoncé à l'avance avec un devis gratuit.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les maisons ouvrières mitoyennes du centre comme sur les pavillons du Mont d'Halluin, nous cherchons toujours l'ouverture sans casse en priorité. Le prix est annoncé à l'avance avec un devis gratuit.`,
     },
     {
       question: "Êtes-vous joignables la nuit et le dimanche à Halluin ?",

@@ -1,4 +1,4 @@
-import { OPENING_RATE_ROWS, formatOpeningRate, DAY_HOURS, AFTER_HOURS, LILLE_INCLUSIONS, OUTSIDE_LILLE, CLOSED_DOOR_ANSWER } from "@/config/tarifs";
+import { OPENING_RATE_ROWS, formatOpeningRate, DAY_HOURS, AFTER_HOURS, LILLE_INCLUSIONS, MEL_TRAVEL_RULE, OUTSIDE_MEL, REFUSED_QUOTE, BILLING_RULE, MEL_CLOSED_TOTAL, CLOSED_DOOR_ANSWER } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
@@ -9,7 +9,8 @@ import { Euro, Clock, Shield, CheckCircle } from "lucide-react";
 const faqTarifs = [
   { question: "Quel est le prix d’une ouverture de porte claquée à Lille ?", answer: CLOSED_DOOR_ANSWER },
   { question: "Quels horaires s’appliquent aux forfaits ?", answer: `Jour : ${DAY_HOURS}. Nuit et jours spéciaux : ${AFTER_HOURS}. Le tarif de cette seconde colonne ne se cumule pas avec un autre supplément horaire.` },
-  { question: "Le déplacement est-il inclus ?", answer: `${LILLE_INCLUSIONS} ${OUTSIDE_LILLE}` },
+  { question: "Le déplacement est-il inclus ?", answer: `${LILLE_INCLUSIONS} ${MEL_TRAVEL_RULE} ${OUTSIDE_MEL}` },
+  { question: "Dois-je payer si je refuse le devis ?", answer: REFUSED_QUOTE },
   { question: "Combien coûte un remplacement de serrure ou de cylindre ?", answer: "Le prix est sur devis : il dépend du modèle, des pièces et des travaux à réaliser. Aucun remplacement n’est réalisé sans votre accord." },
   { question: "L’assurance rembourse-t-elle le serrurier ?", answer: "Cela dépend de votre contrat. Si possible, contactez votre assistance avant de faire intervenir un serrurier. Une facture détaillée vous sera remise." },
 ];
@@ -120,7 +121,10 @@ const Tarifs = () => {
               <div className="space-y-3 rounded-lg bg-muted p-5 text-sm" aria-label="Conditions des forfaits">
                 <p><strong>Jour :</strong> {DAY_HOURS}.</p>
                 <p><strong>Nuit, dimanche et jours fériés :</strong> {AFTER_HOURS}. Pas de cumul.</p>
-                <p>{OUTSIDE_LILLE}</p>
+                <p><strong>Autres communes de la MEL :</strong> {MEL_TRAVEL_RULE} {MEL_CLOSED_TOTAL}</p>
+                <p><strong>Hors MEL :</strong> {OUTSIDE_MEL}</p>
+                <p><strong>Devis refusé :</strong> {REFUSED_QUOTE}</p>
+                <p>{BILLING_RULE}</p>
                 <p><strong>Sur devis :</strong> changement de cylindre ou de serrure, réparation, sécurisation et installation d’une porte blindée. Les éventuelles pièces figurent au devis.</p>
               </div>
             </div>

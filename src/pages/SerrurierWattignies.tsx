@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -33,7 +34,7 @@ const SerrurierWattignies = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Wattignies ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur les pavillons de Noirignon comme sur les commerces du centre, le devis est communiqué avant l'intervention. Le tarif d'un changement de cylindre dépend du modèle posé, du standard au renforcé."
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les pavillons de Noirignon comme sur les commerces du centre, le devis est communiqué avant l'intervention. Le tarif d'un changement de cylindre dépend du modèle posé, du standard au renforcé.`
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Wattignies ?",

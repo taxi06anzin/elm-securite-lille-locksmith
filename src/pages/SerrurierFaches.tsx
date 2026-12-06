@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -33,7 +34,7 @@ const SerrurierFaches = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Faches-Thumesnil ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Dans les immeubles du centre et près de la zone commerciale, beaucoup de portes palières sont équipées de serrures multipoints : le devis correspondant vous est remis avant toute manipulation, sans frais caché."
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Dans les immeubles du centre et près de la zone commerciale, beaucoup de portes palières sont équipées de serrures multipoints : le devis correspondant vous est remis avant toute manipulation, sans frais caché.`
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Faches-Thumesnil ?",

@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -21,7 +22,7 @@ const SerrurierHem = () => {
     },
     {
       question: "Quel est le prix d'une ouverture de porte à Hem ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur les pavillons des Trois Baudets comme sur les portes d'immeubles collectifs du Centre, le tarif est communiqué avant l'intervention. Le paiement n'intervient qu'une fois la porte ouverte.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur les pavillons des Trois Baudets comme sur les portes d'immeubles collectifs du Centre, le tarif est communiqué avant l'intervention. Le paiement n'intervient qu'une fois la porte ouverte.`,
     },
     {
       question: "Le serrurier intervient-il la nuit et le dimanche à Hem ?",

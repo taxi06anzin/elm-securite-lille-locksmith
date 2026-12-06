@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -32,7 +33,7 @@ const SerrurierWasquehal = () => {
     },
     {
       question: "Quel prix pour une ouverture de porte à Wasquehal ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur un pavillon du Triez comme sur un appartement proche du centre, nous tentons d'abord l'ouverture sans casse. Le tarif est communiqué à l'avance et confirmé par un devis gratuit avant toute manipulation.",
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur un pavillon du Triez comme sur un appartement proche du centre, nous tentons d'abord l'ouverture sans casse. Le tarif est communiqué à l'avance et confirmé par un devis gratuit avant toute manipulation.`,
     },
     {
       question: "Dépannez-vous la nuit et le dimanche à Wasquehal ?",

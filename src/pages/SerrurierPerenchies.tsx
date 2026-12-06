@@ -1,3 +1,4 @@
+import { MEL_TRAVEL_RULE, REFUSED_QUOTE } from "@/config/tarifs";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -33,7 +34,7 @@ const SerrurierPerenchies = () => {
     },
     {
       question: "Combien coûte une ouverture de porte à Pérenchies ?",
-      answer: "Le prix de l’ouverture et les frais éventuels de déplacement sont annoncés avant le départ du serrurier. Sur le bâti mixte de la commune — maisons anciennes du Bourg comme pavillons récents près de Lompret — le devis est annoncé avant l'intervention, qu'il s'agisse d'un cylindre standard ou d'une serrure multipoints à remplacer."
+      answer: `${MEL_TRAVEL_RULE} ${REFUSED_QUOTE} Sur le bâti mixte de la commune — maisons anciennes du Bourg comme pavillons récents près de Lompret — le devis est annoncé avant l'intervention, qu'il s'agisse d'un cylindre standard ou d'une serrure multipoints à remplacer.`
     },
     {
       question: "Intervenez-vous la nuit et le dimanche à Pérenchies ?",
