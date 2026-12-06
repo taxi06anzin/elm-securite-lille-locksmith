@@ -82,7 +82,7 @@ const SerrurierAgreeAssurance = () => {
               <div className="flex flex-col sm:flex-row gap-3">
                 <CallButton size="lg" className="text-lg" />
                 <CtaButton variant="accent" size="lg" href="#contact">
-                  Devis gratuit immédiat
+                  Demander un devis
                 </CtaButton>
               </div>
               <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm">

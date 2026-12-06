@@ -59,7 +59,7 @@ const SerrurierLilleCentre = () => {
     {
       question: "Êtes-vous concessionnaire officiel Point Fort Fichet à Lille ?",
       answer:
-        "Oui, ELM Sécurité est concessionnaire officiel Point Fort Fichet à Lille. Nous sommes le seul Point Fort Fichet de Lille à intervenir en urgence 24h/24 et 7j/7. Cela garantit la pose certifiée des serrures Fichet (Vertige, Forge, Primlock) et le respect de la garantie constructeur 10 ans.",
+        "Oui, ELM Sécurité est concessionnaire officiel Point Fort Fichet à Lille. Pour une urgence, appelez-nous pour vérifier notre disponibilité. Cela garantit la pose certifiée des serrures Fichet (Vertige, Forge, Primlock) et le respect de la garantie constructeur 10 ans.",
     },
     {
       question: "Intervenez-vous dans les immeubles haussmanniens du centre de Lille ?",

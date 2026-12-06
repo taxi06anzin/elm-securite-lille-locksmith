@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
 
 interface FAQItem {
   question: string;
@@ -35,12 +34,6 @@ const defaultFAQItems: FAQItem[] = [
 ];
 
 const FAQ = ({ items = defaultFAQItems }: FAQProps) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleItem = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -64,29 +57,13 @@ const FAQ = ({ items = defaultFAQItems }: FAQProps) => {
       
       <div className="space-y-4">
         {items.map((item, index) => (
-          <div 
-            key={index} 
-            className="bg-card border rounded-lg overflow-hidden shadow-card hover:shadow-elegant transition-shadow"
-          >
-            <button
-              onClick={() => toggleItem(index)}
-              className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-muted/50 transition-colors"
-              aria-expanded={openIndex === index}
-            >
-              <h3 className="font-bold text-lg pr-4">{item.question}</h3>
-              <ChevronDown 
-                className={`h-5 w-5 text-primary flex-shrink-0 transition-transform ${
-                  openIndex === index ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            
-            {openIndex === index && (
-              <div className="px-6 pb-4 pt-2">
-                <p className="text-muted-foreground leading-relaxed">{item.answer}</p>
-              </div>
-            )}
-          </div>
+          <details key={index} className="group overflow-hidden rounded-lg border bg-card shadow-card">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-left text-lg font-bold hover:bg-muted/50 [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
+            </summary>
+            <p className="px-6 pb-4 text-muted-foreground">{item.answer}</p>
+          </details>
         ))}
       </div>
     </>

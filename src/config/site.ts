@@ -16,3 +16,5 @@ export const WHATSAPP_MESSAGE =
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   WHATSAPP_MESSAGE,
 )}`;
+
+export const CONTACT_EMAIL = "elmsecuritemolinel@gmail.com";

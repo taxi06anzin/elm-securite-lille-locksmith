@@ -54,10 +54,10 @@ const InternalLinks = ({ currentCity }: InternalLinksProps) => {
             ))}
           </div>
           <div className="mt-8 text-center space-x-4">
-            <Link to="/tarifs" className="text-primary hover:underline font-medium">
+            <Link to="/tarifs/" className="text-primary hover:underline font-medium">
               Voir nos tarifs
             </Link>
-            <Link to="/contact" className="text-primary hover:underline font-medium">
+            <Link to="/contact/" className="text-primary hover:underline font-medium">
               Nous contacter
             </Link>
           </div>

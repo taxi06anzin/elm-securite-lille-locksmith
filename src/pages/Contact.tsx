@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { CallButton } from "@/components/ui/button-variants";
-import { MapPin, Phone, Clock, Mail } from "lucide-react";
+import { MapPin, Phone, Clock } from "lucide-react";
+import { PHONE_HREF, PHONE_DISPLAY, GOOGLE_BUSINESS_URL } from "@/config/site";
 
 const Contact = () => {
   return (
@@ -24,19 +25,49 @@ const Contact = () => {
           <div className="container mx-auto px-4 text-secondary-foreground">
             <div className="max-w-3xl mx-auto text-center">
               <h1 className="text-5xl font-bold mb-6">
-                Contact serrurier Lille – Intervention immédiate
+                Contact serrurier à Lille : dépannage ou devis
               </h1>
               <p className="text-xl mb-8 opacity-90">
-                Appel direct au 06 21 66 08 67. Formulaire disponible pour devis technique. 
-                Possibilité d'ajouter une photo du problème.
+                Pour un dépannage urgent, appelez-nous. Pour un projet, préparez votre demande de devis.
               </p>
-              <CallButton size="lg" />
+              <div className="flex flex-wrap justify-center gap-3">
+                <CallButton size="lg" />
+                <a href="#demande-devis" className="inline-flex min-h-11 items-center rounded-md border border-current px-4 font-semibold">Demander un devis</a>
+              </div>
             </div>
           </div>
         </section>
 
         <div className="container mx-auto px-4 py-16">
           <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            {/* Demande de devis */}
+            <div id="demande-devis">
+              <h2 className="text-3xl font-bold mb-8">Demander un devis gratuit</h2>
+              <ContactForm />
+              
+              <div className="mt-8 p-6 bg-muted rounded-lg">
+                <h3 className="font-bold mb-3">Après votre envoi dans WhatsApp ou par e-mail</h3>
+                <ol className="space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <span className="font-bold text-primary">1.</span>
+                    <span>Nous prenons connaissance de votre demande.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="font-bold text-primary">2.</span>
+                    <span>Nous revenons vers vous pour préciser le besoin et vérifier les disponibilités.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="font-bold text-primary">3.</span>
+                    <span>Nous convenons d’un créneau avec vous si nécessaire.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="font-bold text-primary">4.</span>
+                    <span>Devis gratuit sur place avant toute intervention</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
             {/* Informations de contact */}
             <div>
               <h2 className="text-3xl font-bold mb-8">Nos coordonnées</h2>
@@ -48,11 +79,11 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-bold mb-1">Téléphone</h3>
-                    <a href="tel:0621660867" className="text-xl text-primary font-bold hover:underline">
-                      06 21 66 08 67
+                    <a href={PHONE_HREF} className="text-xl text-primary font-bold hover:underline">
+                      {PHONE_DISPLAY}
                     </a>
                     <p className="text-sm text-muted-foreground mt-1">
-                      Appel direct pour intervention immédiate
+                      Appel direct pour confirmer le délai
                     </p>
                   </div>
                 </div>
@@ -62,7 +93,7 @@ const Contact = () => {
                     <MapPin className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-bold mb-1">Adresse</h3>
+                    <h3 className="font-bold mb-1">Adresse du Point Fort Fichet</h3>
                     <p className="text-foreground">
                       143 Rue du Molinel<br />
                       59800 Lille
@@ -78,12 +109,12 @@ const Contact = () => {
                     <Clock className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-bold mb-1">Horaires</h3>
+                    <h3 className="font-bold mb-1">Horaires du dépannage</h3>
                     <p className="text-foreground font-semibold">
                       Disponible 24h/24 et 7j/7
                     </p>
                     <p className="text-sm text-muted-foreground mt-1">
-                      Y compris nuits, week-ends et jours fériés
+                      Pour une visite en magasin, vérifiez les horaires avant de vous déplacer.
                     </p>
                   </div>
                 </div>
@@ -93,8 +124,8 @@ const Contact = () => {
                 <h3 className="font-bold text-lg mb-2">Intervention d'urgence</h3>
                 <p className="text-muted-foreground">
                   Pour une intervention urgente (porte claquée, serrure cassée, cambriolage), 
-                  appelez-nous directement au <a href="tel:0621660867" className="text-primary font-bold hover:underline">06 21 66 08 67</a>. 
-                  Notre serrurier arrive en 20-30 minutes maximum à Lille et dans la MEL.
+                  appelez-nous directement au <a href={PHONE_HREF} className="text-primary font-bold hover:underline">{PHONE_DISPLAY}</a>. 
+                  Nous vous confirmons le délai selon l’adresse et la disponibilité.
                 </p>
               </div>
 
@@ -112,49 +143,15 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Formulaire de contact */}
-            <div>
-              <h2 className="text-3xl font-bold mb-8">Demander un devis gratuit</h2>
-              <ContactForm />
-              
-              <div className="mt-8 p-6 bg-muted rounded-lg">
-                <h3 className="font-bold mb-3">Que se passe-t-il après l'envoi ?</h3>
-                <ol className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="font-bold text-primary">1.</span>
-                    <span>Nous recevons votre demande et analysons votre besoin</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="font-bold text-primary">2.</span>
-                    <span>Nous vous contactons rapidement pour confirmer les détails</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="font-bold text-primary">3.</span>
-                    <span>Nous fixons un rendez-vous ou intervenons en urgence</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="font-bold text-primary">4.</span>
-                    <span>Devis gratuit sur place avant toute intervention</span>
-                  </li>
-                </ol>
-              </div>
-            </div>
           </div>
 
           {/* Carte Google Maps */}
           <section className="mt-16 max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6 text-center">Nous situer</h2>
             <div className="rounded-lg overflow-hidden border shadow-card">
-              <iframe
-                title="Localisation ELM Sécurité — 143 Rue du Molinel, 59800 Lille"
-                src="https://www.google.com/maps?q=143+Rue+du+Molinel,+59800+Lille&output=embed"
-                width="100%"
-                height="400"
-                loading="lazy"
-                style={{ border: 0 }}
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+              <a href={GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer" className="block p-5 text-center font-semibold text-primary underline">
+                Voir le 143 rue du Molinel sur Google Maps
+              </a>
             </div>
           </section>
 
@@ -162,25 +159,25 @@ const Contact = () => {
           <section className="mt-16 max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-8 text-center">Nos services de serrurier</h2>
             <div className="grid md:grid-cols-4 gap-6">
-              <Link to="/depannage-serrurerie" className="bg-card p-5 rounded-lg border text-center shadow-card hover:shadow-elegant hover:border-primary transition-all">
+              <Link to="/depannage-serrurerie/" className="bg-card p-5 rounded-lg border text-center shadow-card hover:shadow-elegant hover:border-primary transition-all">
                 <h3 className="font-bold mb-2">Dépannage 24/7</h3>
                 <p className="text-sm text-muted-foreground">
                   Intervention d'urgence jour et nuit
                 </p>
               </Link>
-              <Link to="/ouverture-porte" className="bg-card p-5 rounded-lg border text-center shadow-card hover:shadow-elegant hover:border-primary transition-all">
+              <Link to="/ouverture-porte/" className="bg-card p-5 rounded-lg border text-center shadow-card hover:shadow-elegant hover:border-primary transition-all">
                 <h3 className="font-bold mb-2">Ouverture de porte</h3>
                 <p className="text-sm text-muted-foreground">
                   Sans casse si possible
                 </p>
               </Link>
-              <Link to="/changement-serrure" className="bg-card p-5 rounded-lg border text-center shadow-card hover:shadow-elegant hover:border-primary transition-all">
+              <Link to="/changement-serrure/" className="bg-card p-5 rounded-lg border text-center shadow-card hover:shadow-elegant hover:border-primary transition-all">
                 <h3 className="font-bold mb-2">Changement serrure</h3>
                 <p className="text-sm text-muted-foreground">
                   Toutes marques et modèles
                 </p>
               </Link>
-              <Link to="/porte-blindee" className="bg-card p-5 rounded-lg border text-center shadow-card hover:shadow-elegant hover:border-primary transition-all">
+              <Link to="/porte-blindee/" className="bg-card p-5 rounded-lg border text-center shadow-card hover:shadow-elegant hover:border-primary transition-all">
                 <h3 className="font-bold mb-2">Porte blindée</h3>
                 <p className="text-sm text-muted-foreground">
                   Installation et blindage
@@ -192,16 +189,16 @@ const Contact = () => {
               Nous intervenons dans toute la Métropole Européenne de Lille. Consultez nos pages par ville :
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link to="/serrurier-lille" className="px-4 py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
+              <Link to="/serrurier-lille/" className="px-4 py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
                 Serrurier Lille
               </Link>
-              <Link to="/serrurier-roubaix" className="px-4 py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
+              <Link to="/serrurier-roubaix/" className="px-4 py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
                 Serrurier Roubaix
               </Link>
-              <Link to="/tarifs" className="px-4 py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
+              <Link to="/tarifs/" className="px-4 py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
                 Tarifs
               </Link>
-              <Link to="/villes-couvertes" className="px-4 py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
+              <Link to="/villes-couvertes/" className="px-4 py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
                 Toutes les communes
               </Link>
             </div>

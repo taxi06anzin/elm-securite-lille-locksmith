@@ -54,7 +54,10 @@ const PorteBlindee = () => {
                 Solutions adaptées aux besoins de sécurité des logements et commerces. 
                 Blindage sur porte existante ou installation de porte blindée neuve.
               </p>
-              <CallButton size="lg" />
+              <div className="flex flex-wrap gap-3">
+                <a href="#contact" className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 font-semibold text-accent-foreground">Demander un devis de porte blindée</a>
+                <CallButton size="lg" />
+              </div>
             </div>
           </div>
         </section>
@@ -69,9 +72,9 @@ const PorteBlindee = () => {
               <p className="text-lg text-muted-foreground mb-8">
                 L'<strong>installation d'une porte blindée à Lille</strong> (59000, 59800, 59260) est la solution la plus efficace 
                 pour sécuriser votre logement ou commerce contre les tentatives d'effraction. Que vous soyez situé dans le 
-                <a href="/serrurier-lille" className="text-primary hover:underline"> centre de Lille</a>, à 
-                <a href="/serrurier-marcq-en-baroeul" className="text-primary hover:underline"> Marcq-en-Barœul</a>, 
-                <a href="/serrurier-lambersart" className="text-primary hover:underline"> Lambersart</a> ou dans toute autre commune de la MEL, 
+                <a href="/serrurier-lille/" className="text-primary hover:underline"> centre de Lille</a>, à 
+                <a href="/serrurier-marcq-en-baroeul/" className="text-primary hover:underline"> Marcq-en-Barœul</a>, 
+                <a href="/serrurier-lambersart/" className="text-primary hover:underline"> Lambersart</a> ou dans toute autre commune de la MEL, 
                 notre service de <strong>blindage de porte</strong> s'adapte à vos besoins et votre budget.
               </p>
               
@@ -80,7 +83,7 @@ const PorteBlindee = () => {
                 ou l'<strong>installation d'une porte blindée neuve</strong> certifiée A2P pour une sécurité maximale. 
                 Dans les deux cas, nos techniciens qualifiés garantissent une installation conforme aux normes d'assurance et 
                 une protection optimale de votre domicile. Si vous avez récemment subi une effraction ou souhaitez simplement 
-                renforcer votre sécurité, notre expertise en <a href="/changement-serrure" className="text-primary hover:underline">serrures haute sécurité</a> vous assure une solution pérenne.
+                renforcer votre sécurité, notre expertise en <a href="/changement-serrure/" className="text-primary hover:underline">serrures haute sécurité</a> vous assure une solution pérenne.
               </p>
             </div>
           </section>

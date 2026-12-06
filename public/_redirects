@@ -2,4 +2,4 @@
 # Statut 404 (et non 200) sur les URL inconnues : les pages valides sont des
 # fichiers statiques pré-rendus (servis en 200 par priorité), seules les URL
 # réellement inexistantes tombent ici → vrai 404 (évite le soft-404).
-/*    /index.html   404
+/*    /404.html   404

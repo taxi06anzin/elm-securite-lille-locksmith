@@ -223,7 +223,7 @@ const OuverturePorte = () => {
             },
             {
               question: "L'ouverture de porte abîme-t-elle la serrure ?",
-              answer: "Non, nos techniques d'ouverture fine préservent la serrure et la porte dans plus de 90% des cas à Lille. Seules les serrures très endommagées ou de haute sécurité nécessitent parfois une ouverture destructive, toujours après votre accord et un devis préalable."
+              answer: "Nous privilégions une ouverture sans casse lorsque l’état et le type de serrure le permettent. Seules les serrures très endommagées ou de haute sécurité nécessitent parfois une ouverture destructive, toujours après votre accord et un devis préalable."
             },
             {
               question: "Intervenez-vous pour une porte claquée le dimanche à Lille ?",

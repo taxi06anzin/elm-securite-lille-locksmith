@@ -15,9 +15,7 @@ const GBP_REVIEW_COUNT = 65;
  * publiquement par les clients). L'intégralité des avis reste consultable sur
  * la fiche Google liée ci-dessous.
  *
- * Note conformité : on n'émet PAS de balisage @type Review pour ces avis (ils
- * sont collectés par Google, pas en first-party). Seul l'aggregateRating réel
- * est exposé en JSON-LD (composant JsonLd), adossé à ces avis visibles + lien.
+ * Les avis ne sont pas balisés en données structurées sur le site de l’entreprise.
  */
 const avisGoogle = [
   {
@@ -71,10 +69,7 @@ const avisGoogle = [
 ];
 
 const Reviews = () => {
-  // L'aggregateRating est émis une seule fois, au niveau de l'entité
-  // LocalBusiness (composant JsonLd, présent sur toutes les pages). Ce
-  // composant ne rend que la preuve sociale visible + le lien vers la fiche
-  // Google Business — pas de second bloc JSON-LD (évite la duplication).
+  // Preuve sociale visible, avec un lien vers la source.
   return (
     <>
       <section className="py-16 bg-muted -mx-4 px-4 md:mx-0 md:rounded-lg">

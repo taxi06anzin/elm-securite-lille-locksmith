@@ -57,7 +57,7 @@ const DepannageSerrurerie = () => {
               <div className="flex flex-wrap gap-4">
                 <CallButton size="lg" />
                 <a href="#contact" className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-accent-foreground rounded-lg font-bold hover:opacity-90 transition-opacity">
-                  Devis gratuit immédiat
+                  Demander un devis
                 </a>
               </div>
             </div>
@@ -114,7 +114,7 @@ const DepannageSerrurerie = () => {
               </h3>
               <p className="mb-4 text-muted-foreground">
                 Nous privilégions systématiquement les méthodes non destructives pour <a href="/ouverture-porte" className="text-primary hover:underline font-semibold">l'ouverture de votre porte</a>. 
-                Percussion interdite si une ouverture technique est possible. Dans 90% des cas, aucun dommage n'est causé à votre porte ou serrure.
+                Percussion interdite si une ouverture technique est possible. 
               </p>
               <p className="mb-6 text-muted-foreground">
                 Nous nous engageons à vous fournir un <a href="/tarifs" className="text-primary hover:underline font-semibold">devis gratuit et transparent</a> avant toute intervention. 
