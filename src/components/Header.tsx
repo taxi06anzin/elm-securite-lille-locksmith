@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Menu, X, MapPin, Clock, Mail, Star } from "lucide-react";
 import { CallButton } from "./ui/button-variants";
@@ -8,6 +8,22 @@ import { CONTACT_EMAIL, PHONE_HREF, PHONE_DISPLAY, WHATSAPP_URL } from "@/config
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const servicesButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
+
+  useEffect(() => {
+    const element = header.current;
+    if (!element || !window.ResizeObserver) return;
+    const update = () => document.documentElement.style.setProperty("--elm-header-height", `${element.offsetHeight}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--elm-header-height");
+    };
+  }, []);
 
   const services = [
     { name: "Dépannage 24/7", href: "/depannage-serrurerie/" },
@@ -22,12 +38,16 @@ const Header = () => {
   ];
 
   return (
-    <header onKeyDown={(e) => { if (e.key === "Escape" && mobileMenuOpen) { setMobileMenuOpen(false); menuButton.current?.focus(); } }} className="sticky top-0 z-50 bg-background border-b shadow-sm">
+    <header ref={header} onKeyDown={(e) => {
+        if (e.key !== "Escape") return;
+        if (servicesOpen) { setServicesOpen(false); servicesButton.current?.focus(); }
+        if (mobileMenuOpen) { setMobileMenuOpen(false); menuButton.current?.focus(); }
+      }} className="sticky top-0 z-50 bg-background border-b shadow-sm">
       {/* Top bar urgence */}
       <div className="bg-gradient-primary text-primary-foreground py-2">
         <div className="container mx-auto px-4">
           {/* Mobile : bande preuve compacte (Fichet + note Google) */}
-          <div className="flex items-center justify-between gap-2 text-xs md:hidden">
+          <div className="flex items-center justify-between gap-2 text-xs lg:hidden">
             <span className="inline-flex items-center gap-1 font-semibold">
               <span aria-hidden="true">🔐</span>
               Point Fort Fichet · 24/7
@@ -39,7 +59,7 @@ const Header = () => {
           </div>
 
           {/* Desktop/tablette : infos complètes */}
-          <div className="hidden md:flex flex-wrap items-center justify-between gap-3 text-sm">
+          <div className="hidden lg:flex flex-wrap items-center justify-between gap-3 text-sm">
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4" />
               <span className="font-semibold">Disponible 24h/24 et 7j/7</span>
@@ -74,7 +94,7 @@ const Header = () => {
       {/* Main navigation */}
       <nav className="container mx-auto px-4 py-4">
         {/* Badge Point Fort Fichet — différenciateur principal (mobile : déjà dans la top-bar) */}
-        <div className="hidden md:flex justify-center lg:justify-start mb-3">
+        <div className="hidden lg:flex justify-start mb-3">
           <div className="bg-primary/10 border border-primary/20 text-primary text-xs font-semibold px-3 py-1 rounded-full inline-flex items-center gap-1.5">
             <span aria-hidden="true">🔐</span>
             Concessionnaire Point Fort Fichet · 24/7
@@ -91,18 +111,23 @@ const Header = () => {
             <Link to="/" className="text-foreground hover:text-primary transition-colors">
               Accueil
             </Link>
-            <div className="relative group">
-              <button className="text-foreground hover:text-primary transition-colors flex items-center gap-1">
+            <div className="relative" onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setServicesOpen(false);
+            }}>
+              <button type="button" ref={servicesButton} aria-expanded={servicesOpen}
+                aria-controls="elm-desktop-services" onClick={() => setServicesOpen((open) => !open)}
+                className="text-foreground hover:text-primary transition-colors flex items-center gap-1">
                 Nos services
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              <div className="absolute top-full left-0 mt-2 w-64 bg-card border rounded-lg shadow-elegant opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div id="elm-desktop-services" hidden={!servicesOpen} className="absolute top-full left-0 mt-2 max-h-[60dvh] w-64 overflow-y-auto bg-card border rounded-lg shadow-elegant">
                 {services.map((service) => (
                   <Link
                     key={service.href}
                     to={service.href}
+                    onClick={() => setServicesOpen(false)}
                     className="block px-4 py-3 hover:bg-muted transition-colors first:rounded-t-lg last:rounded-b-lg"
                   >
                     {service.name}
